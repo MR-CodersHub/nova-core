@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | NovaCore</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/icon/novacore-logo.svg">
+    <link rel="stylesheet" href="../../src/css/style.css">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            height: 100vh;
+        }
+
+        .sidebar {
+            background: #0D0D0D;
+            border-right: 1px solid #222;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            padding: 40px;
+            overflow-y: auto;
+            background: #111;
+        }
+
+        .settings-section {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #222;
+        }
+
+        .settings-section:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+
+<body style="overflow: hidden; display: flex; flex-direction: column;">
+
+    <!-- Global Header -->
+    <header style="background: #0D0D0D; border-bottom: 1px solid #222; padding: 15px 0;">
+        <div class="container nav-container">
+            <a href="../../index.html" class="brand-wrapper">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../../index.html" class="nav-link">Home</a>
+                <a href="../../pages/services.html" class="nav-link">Services</a>
+                <a href="../../pages/blog.html" class="nav-link">Journal</a>
+                <a href="../../pages/contact.html" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-icons">
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown">
+                    <button class="nav-icon-btn" aria-label="User"><svg width="22" height="22" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg></button>
+                    <div class="dropdown-menu">
+                        <a href="../login.html" class="dropdown-item">Log In</a>
+                        <a href="../signup.html" class="dropdown-item">Sign Up</a>
+                        <a href="dashboard.html" class="dropdown-item">My Dashboard</a>
+                        <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 5px;"></div>
+                        <a href="../admin/dashboard.html" class="dropdown-item"
+                            style="color: #666; font-size: 0.8rem;">Admin Portal</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-grid" style="height: calc(100vh - 70px);">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="../../index.html" class="brand-wrapper" style="margin-bottom: 50px;">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+
+            <nav style="flex: 1;">
+                <ul style="display: flex; flex-direction: column; gap: 15px;">
+                    <li><a href="dashboard.html"
+                            style="display: block; padding: 10px; color: #888; transition: color 0.3s;">Overview</a>
+                    </li>
+                    <li><a href="orders.html"
+                            style="display: block; padding: 10px; color: #888; transition: color 0.3s;">Orders</a></li>
+                    <li><a href="devices.html"
+                            style="display: block; padding: 10px; color: #888; transition: color 0.3s;">Devices</a></li>
+                    <li><a href="settings.html" class="text-gold"
+                            style="display: block; padding: 10px; background: rgba(201,162,39,0.1); border-radius: 8px;">Settings</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div style="border-top: 1px solid #222; padding-top: 20px;">
+                <a href="../../index.html" style="color: #666; font-size: 0.9rem;">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main-content">
+            <h2 style="margin-bottom: 40px;">Account Settings</h2>
+
+            <div class="settings-section">
+                <h3 style="margin-bottom: 20px;">Profile Information</h3>
+                <div class="grid grid-2">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: #888;">Full Name</label>
+                        <input type="text" value="Alex Morgan"
+                            style="width: 100%; padding: 12px; background: #222; border: 1px solid #333; color: white; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: #888;">Email</label>
+                        <input type="email" value="alex@example.com"
+                            style="width: 100%; padding: 12px; background: #222; border: 1px solid #333; color: white; border-radius: 4px;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 style="margin-bottom: 20px;">Security</h3>
+                <div class="grid grid-2">
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: #888;">Current Password</label>
+                        <input type="password" placeholder="••••••••"
+                            style="width: 100%; padding: 12px; background: #222; border: 1px solid #333; color: white; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; color: #888;">New Password</label>
+                        <input type="password" placeholder="New Password"
+                            style="width: 100%; padding: 12px; background: #222; border: 1px solid #333; color: white; border-radius: 4px;">
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 20px;">Update Password</button>
+            </div>
+
+            <div class="settings-section">
+                <h3 style="margin-bottom: 20px; color: #F44336;">Danger Zone</h3>
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; background: rgba(244, 67, 54, 0.1); padding: 20px; border-radius: 8px; border: 1px solid rgba(244, 67, 54, 0.2);">
+                    <div>
+                        <h4 style="color: #F44336;">Delete Account</h4>
+                        <p style="color: #888; font-size: 0.9rem;">Once you delete your account, there is no going back.
+                            Please be certain.</p>
+                    </div>
+                    <button
+                        style="background: transparent; border: 1px solid #F44336; color: #F44336; padding: 10px 20px; border-radius: 4px; cursor: pointer;">Delete
+                        Account</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../../src/js/main.js"></script>
+</body>
+
+</html>

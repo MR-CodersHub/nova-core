@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessories | NovaCore</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icon/novacore-logo.svg">
+    <link rel="stylesheet" href="../src/css/style.css">
+    <style>
+        .product-list-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 30px;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .product-list-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .prod-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .qty-control {
+            display: none;
+            /* Hidden by default */
+            align-items: center;
+            gap: 10px;
+            background: var(--accent);
+            padding: 5px 10px;
+            border-radius: 20px;
+            color: black;
+            font-weight: 700;
+        }
+    </style>
+    <script>
+        function addToCart(btn) {
+            const container = btn.parentElement;
+            const qtyControl = container.querySelector('.qty-control');
+            const cartBadge = document.getElementById('cart-badge');
+
+            // Hide Add button, Show Qty
+            btn.style.display = 'none';
+            qtyControl.style.display = 'flex';
+
+            // Update Global Cart
+            let currentCart = parseInt(cartBadge.innerText);
+            cartBadge.innerText = currentCart + 1;
+        }
+
+        function updateItemQty(btn, change) {
+            const span = btn.parentElement.querySelector('span');
+            let val = parseInt(span.innerText);
+            val += change;
+
+            const cartBadge = document.getElementById('cart-badge');
+            let currentCart = parseInt(cartBadge.innerText);
+
+            if (val < 1) {
+                // Remove item state
+                const container = btn.parentElement.parentElement;
+                container.querySelector('.btn-outline').style.display = 'block';
+                container.querySelector('.qty-control').style.display = 'none';
+                span.innerText = "1"; // Reset for next time
+                cartBadge.innerText = Math.max(0, currentCart - 1);
+            } else {
+                span.innerText = val;
+                if (change > 0) cartBadge.innerText = currentCart + 1;
+                else cartBadge.innerText = currentCart - 1;
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="../index.html" class="brand-wrapper">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="category-accessories.html" class="nav-link text-gold">Accessories</a>
+            </nav>
+            <div class="nav-icons">
+                <button class="nav-icon-btn" aria-label="Cart">🛒 <span id="cart-badge"
+                        style="font-size: 0.7rem; vertical-align: top; background: var(--accent); color: black; padding: 2px 5px; border-radius: 50%;">0</span></button>
+
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown">
+                    <button class="nav-icon-btn" aria-label="User"><svg width="22" height="22" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg></button>
+                    <div class="dropdown-menu">
+                        <a href="../auth/login.html" class="dropdown-item">Log In</a>
+                        <a href="../auth/signup.html" class="dropdown-item">Sign Up</a>
+                        <a href="../auth/user/dashboard.html" class="dropdown-item">My Dashboard</a>
+                        <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 5px;"></div>
+                        <a href="../auth/admin/dashboard.html" class="dropdown-item"
+                            style="color: #666; font-size: 0.8rem;">Admin Portal</a>
+                    </div>
+                </div>
+
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" style="height: 40vh; min-height: 300px;">
+        <div class="hero-bg"
+            style="background-image: url('https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?auto=format&fit=crop&w=1920&q=80');">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>ESSENTIAL <span class="text-gold">ADD-ONS</span></h1>
+        </div>
+    </section>
+
+    <!-- Product List -->
+    <section style="padding: var(--section-padding);">
+        <div class="container" style="max-width: 900px;">
+
+            <!-- Product 1 -->
+            <div class="product-list-item reveal-on-scroll reveal-up">
+                <img src="https://images.unsplash.com/photo-1620987278429-ab178d6eb547?w=500&q=80" class="prod-img">
+                <div>
+                    <h3>Pro Stand</h3>
+                    <p style="color: #888; font-size: 0.9rem; margin-top: 5px;">Premium aluminum stand for Nova Display.
+                    </p>
+                </div>
+                <div style="text-align: right; min-width: 120px;">
+                    <div style="color: var(--accent); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">$79
+                    </div>
+                    <button class="btn btn-outline" onclick="addToCart(this)"
+                        style="padding: 8px 20px; font-size: 0.8rem;">Add to Cart</button>
+                    <div class="qty-control">
+                        <span onclick="updateItemQty(this, -1)" style="cursor: pointer; padding: 0 5px;">-</span>
+                        <span>1</span>
+                        <span onclick="updateItemQty(this, 1)" style="cursor: pointer; padding: 0 5px;">+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-list-item reveal-on-scroll reveal-up">
+                <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500&q=80" class="prod-img">
+                <div>
+                    <h3>Nova Dock</h3>
+                    <p style="color: #888; font-size: 0.9rem; margin-top: 5px;">12-in-1 Thunderbolt 4 docking station.
+                    </p>
+                </div>
+                <div style="text-align: right; min-width: 120px;">
+                    <div style="color: var(--accent); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">$129
+                    </div>
+                    <button class="btn btn-outline" onclick="addToCart(this)"
+                        style="padding: 8px 20px; font-size: 0.8rem;">Add to Cart</button>
+                    <div class="qty-control">
+                        <span onclick="updateItemQty(this, -1)" style="cursor: pointer; padding: 0 5px;">-</span>
+                        <span>1</span>
+                        <span onclick="updateItemQty(this, 1)" style="cursor: pointer; padding: 0 5px;">+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-list-item reveal-on-scroll reveal-up">
+                <img src="https://images.unsplash.com/photo-1616440347437-b1c73416efc2?w=500&q=80" class="prod-img">
+                <div>
+                    <h3>Nova Case</h3>
+                    <p style="color: #888; font-size: 0.9rem; margin-top: 5px;">Impact-resistant polycarbonate shell.
+                    </p>
+                </div>
+                <div style="text-align: right; min-width: 120px;">
+                    <div style="color: var(--accent); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">$49
+                    </div>
+                    <button class="btn btn-outline" onclick="addToCart(this)"
+                        style="padding: 8px 20px; font-size: 0.8rem;">Add to Cart</button>
+                    <div class="qty-control">
+                        <span onclick="updateItemQty(this, -1)" style="cursor: pointer; padding: 0 5px;">-</span>
+                        <span>1</span>
+                        <span onclick="updateItemQty(this, 1)" style="cursor: pointer; padding: 0 5px;">+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-list-item reveal-on-scroll reveal-up">
+                <img src="https://images.unsplash.com/photo-1627989580309-bfaf3e58af6f?w=500&q=80" class="prod-img">
+                <div>
+                    <h3>Fast Charger</h3>
+                    <p style="color: #888; font-size: 0.9rem; margin-top: 5px;">100W GaN charger for all devices.</p>
+                </div>
+                <div style="text-align: right; min-width: 120px;">
+                    <div style="color: var(--accent); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">$39
+                    </div>
+                    <button class="btn btn-outline" onclick="addToCart(this)"
+                        style="padding: 8px 20px; font-size: 0.8rem;">Add to Cart</button>
+                    <div class="qty-control">
+                        <span onclick="updateItemQty(this, -1)" style="cursor: pointer; padding: 0 5px;">-</span>
+                        <span>1</span>
+                        <span onclick="updateItemQty(this, 1)" style="cursor: pointer; padding: 0 5px;">+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-list-item reveal-on-scroll reveal-up">
+                <img src="https://images.unsplash.com/photo-1577103233299-44d416b92f7c?w=500&q=80" class="prod-img">
+                <div>
+                    <h3>Nova Cable</h3>
+                    <p style="color: #888; font-size: 0.9rem; margin-top: 5px;">Braided USB-C to USB-C cable (2m).</p>
+                </div>
+                <div style="text-align: right; min-width: 120px;">
+                    <div style="color: var(--accent); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">$19
+                    </div>
+                    <button class="btn btn-outline" onclick="addToCart(this)"
+                        style="padding: 8px 20px; font-size: 0.8rem;">Add to Cart</button>
+                    <div class="qty-control">
+                        <span onclick="updateItemQty(this, -1)" style="cursor: pointer; padding: 0 5px;">-</span>
+                        <span>1</span>
+                        <span onclick="updateItemQty(this, 1)" style="cursor: pointer; padding: 0 5px;">+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-list-item reveal-on-scroll reveal-up">
+                <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&q=80" class="prod-img">
+                <div>
+                    <h3>Screen Guard</h3>
+                    <p style="color: #888; font-size: 0.9rem; margin-top: 5px;">Tempered glass protection.</p>
+                </div>
+                <div style="text-align: right; min-width: 120px;">
+                    <div style="color: var(--accent); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">$15
+                    </div>
+                    <button class="btn btn-outline" onclick="addToCart(this)"
+                        style="padding: 8px 20px; font-size: 0.8rem;">Add to Cart</button>
+                    <div class="qty-control">
+                        <span onclick="updateItemQty(this, -1)" style="cursor: pointer; padding: 0 5px;">-</span>
+                        <span>1</span>
+                        <span onclick="updateItemQty(this, 1)" style="cursor: pointer; padding: 0 5px;">+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="product-list-item reveal-on-scroll reveal-up">
+                <img src="https://images.unsplash.com/photo-1610438235354-a6ae5528385c?w=500&q=80" class="prod-img">
+                <div>
+                    <h3>Power Bank</h3>
+                    <p style="color: #888; font-size: 0.9rem; margin-top: 5px;">20,000mAh capacity with fast charging.
+                    </p>
+                </div>
+                <div style="text-align: right; min-width: 120px;">
+                    <div style="color: var(--accent); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">$59
+                    </div>
+                    <button class="btn btn-outline" onclick="addToCart(this)"
+                        style="padding: 8px 20px; font-size: 0.8rem;">Add to Cart</button>
+                    <div class="qty-control">
+                        <span onclick="updateItemQty(this, -1)" style="cursor: pointer; padding: 0 5px;">-</span>
+                        <span>1</span>
+                        <span onclick="updateItemQty(this, 1)" style="cursor: pointer; padding: 0 5px;">+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 8 -->
+            <div class="product-list-item reveal-on-scroll reveal-up">
+                <img src="https://images.unsplash.com/photo-1592890288564-76628a30a657?w=500&q=80" class="prod-img">
+                <div>
+                    <h3>Lens Kit</h3>
+                    <p style="color: #888; font-size: 0.9rem; margin-top: 5px;">Macro and Wide Angle clip-on lenses.</p>
+                </div>
+                <div style="text-align: right; min-width: 120px;">
+                    <div style="color: var(--accent); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">$89
+                    </div>
+                    <button class="btn btn-outline" onclick="addToCart(this)"
+                        style="padding: 8px 20px; font-size: 0.8rem;">Add to Cart</button>
+                    <div class="qty-control">
+                        <span onclick="updateItemQty(this, -1)" style="cursor: pointer; padding: 0 5px;">-</span>
+                        <span>1</span>
+                        <span onclick="updateItemQty(this, 1)" style="cursor: pointer; padding: 0 5px;">+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 9 -->
+            <div class="product-list-item reveal-on-scroll reveal-up">
+                <img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=500&q=80" class="prod-img">
+                <div>
+                    <h3>Tripod</h3>
+                    <p style="color: #888; font-size: 0.9rem; margin-top: 5px;">Flexible portable tripod for creators.
+                    </p>
+                </div>
+                <div style="text-align: right; min-width: 120px;">
+                    <div style="color: var(--accent); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">$45
+                    </div>
+                    <button class="btn btn-outline" onclick="addToCart(this)"
+                        style="padding: 8px 20px; font-size: 0.8rem;">Add to Cart</button>
+                    <div class="qty-control">
+                        <span onclick="updateItemQty(this, -1)" style="cursor: pointer; padding: 0 5px;">-</span>
+                        <span>1</span>
+                        <span onclick="updateItemQty(this, 1)" style="cursor: pointer; padding: 0 5px;">+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 10 -->
+            <div class="product-list-item reveal-on-scroll reveal-up">
+                <img src="https://images.unsplash.com/photo-1620799140408-ed5341cd2431?w=500&q=80" class="prod-img">
+                <div>
+                    <h3>Cleaning Kit</h3>
+                    <p style="color: #888; font-size: 0.9rem; margin-top: 5px;">Microfiber cloth and spray for all
+                        screens.</p>
+                </div>
+                <div style="text-align: right; min-width: 120px;">
+                    <div style="color: var(--accent); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">$25
+                    </div>
+                    <button class="btn btn-outline" onclick="addToCart(this)"
+                        style="padding: 8px 20px; font-size: 0.8rem;">Add to Cart</button>
+                    <div class="qty-control">
+                        <span onclick="updateItemQty(this, -1)" style="cursor: pointer; padding: 0 5px;">-</span>
+                        <span>1</span>
+                        <span onclick="updateItemQty(this, 1)" style="cursor: pointer; padding: 0 5px;">+</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; color: #666;">&copy; 2026 NovaCore</footer>
+    <script src="../src/js/main.js"></script>
+</body>
+
+</html>

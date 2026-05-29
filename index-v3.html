@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaCore | Engineering the Future</title>
+    <meta name="description"
+        content="NovaCore — premium technology brand engineering next-gen audio, smart devices, and digital ecosystems.">
+    <link rel="icon" type="image/svg+xml" href="assets/icon/novacore-logo.svg">
+    <link rel="stylesheet" href="src/css/style.css">
+    <style>
+        /* ─── Brand Page Specific ─── */
+        .brand-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(201, 162, 39, 0.06) 0%, transparent 60%),
+                radial-gradient(circle at 80% 30%, rgba(201, 162, 39, 0.04) 0%, transparent 40%);
+        }
+
+        .brand-hero .hero-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+
+        .brand-stat {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .brand-stat .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .brand-stat .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .purpose-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 50px 40px;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .purpose-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201, 162, 39, 0.2);
+        }
+
+        .purpose-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(201, 162, 39, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: var(--accent);
+        }
+
+        .timeline-brand {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline-brand::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), rgba(201, 162, 39, 0.05));
+        }
+
+        .timeline-entry {
+            position: relative;
+            margin-bottom: 50px;
+            padding-left: 30px;
+        }
+
+        .timeline-entry::before {
+            content: '';
+            position: absolute;
+            left: -46px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(201, 162, 39, 0.4);
+        }
+
+        .cta-banner {
+            background: linear-gradient(135deg, rgba(201, 162, 39, 0.08), rgba(201, 162, 39, 0.02));
+            border: 1px solid rgba(201, 162, 39, 0.15);
+            border-radius: 24px;
+            padding: 80px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 162, 39, 0.03), transparent 50%);
+            animation: rotateBg 15s linear infinite;
+        }
+
+        @keyframes rotateBg {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .brand-hero h1 {
+                font-size: 3.5rem !important;
+            }
+
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            .purpose-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .timeline-split {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .brand-hero h1 {
+                font-size: 2.5rem !important;
+            }
+
+            .cta-banner {
+                padding: 50px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── BRAND HERO ─── -->
+    <section class="brand-hero">
+        <div class="hero-grid-bg"></div>
+        <div class="container" style="position: relative; z-index: 2;">
+            <div style="max-width: 750px;">
+                <span class="text-gold"
+                    style="letter-spacing: 5px; text-transform: uppercase; font-size: 0.75rem; display: flex; align-items: center; gap: 10px; margin-bottom: 25px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon
+                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                        </polygon>
+                    </svg>
+                    Est. 2018 — Silicon Valley
+                </span>
+                <h1 style="font-size: 5rem; line-height: 1.05; margin-bottom: 25px;">Engineering the<br><span
+                        class="text-gold">Future of Sound</span></h1>
+                <p style="color: #888; font-size: 1.2rem; line-height: 1.7; margin-bottom: 40px;">NovaCore was born from
+                    one conviction: technology should amplify human experience, not complicate it. We design premium
+                    audio hardware and intelligent ecosystems that dissolve the boundary between you and your content.
+                </p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <a href="pages/new-arrivals.html" class="btn btn-primary">Explore Products</a>
+                    <a href="pages/about.html" class="btn btn-outline">Our Story</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── STATS ─── -->
+    <section
+        style="padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.03);">
+        <div class="container">
+            <div class="stats-row grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="brand-stat reveal-on-scroll reveal-up">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">Years of Innovation</div>
+                </div>
+                <div class="brand-stat reveal-on-scroll reveal-up" style="transition-delay: 0.1s;">
+                    <div class="stat-number">2M+</div>
+                    <div class="stat-label">Devices Shipped</div>
+                </div>
+                <div class="brand-stat reveal-on-scroll reveal-up" style="transition-delay: 0.2s;">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Countries Served</div>
+                </div>
+                <div class="brand-stat reveal-on-scroll reveal-up" style="transition-delay: 0.3s;">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Design Awards</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PURPOSE / PILLARS ─── -->
+    <section style="padding: 120px 0;">
+        <div class="container">
+            <div style="text-align: center; max-width: 650px; margin: 0 auto 80px;" class="reveal-on-scroll reveal-up">
+                <span class="text-gold" style="letter-spacing: 5px; text-transform: uppercase; font-size: 0.75rem;">Our
+                    DNA</span>
+                <h2 style="font-size: 2.8rem; margin-top: 15px; margin-bottom: 20px;">Built on Three Pillars</h2>
+                <p style="color: #888;">Every product we create is measured against these core principles — the
+                    non-negotiable standards of NovaCore engineering.</p>
+            </div>
+
+            <div class="purpose-grid grid grid-3" style="gap: 25px;">
+                <div class="purpose-card reveal-on-scroll reveal-up">
+                    <div class="purpose-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                            <path
+                                d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 style="margin-bottom: 15px; font-size: 1.3rem;">Acoustic Precision</h3>
+                    <p style="color: #888; line-height: 1.7; font-size: 0.95rem;">Our proprietary NeuralSound™ drivers
+                        deliver spatial audio with zero latency. Every frequency is tuned by acoustic engineers in our
+                        Silicon Valley lab, ensuring studio-grade fidelity in every product.</p>
+                </div>
+                <div class="purpose-card reveal-on-scroll reveal-up" style="transition-delay: 0.1s;">
+                    <div class="purpose-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                            <rect x="9" y="9" width="6" height="6"></rect>
+                            <line x1="9" y1="1" x2="9" y2="4"></line>
+                            <line x1="15" y1="1" x2="15" y2="4"></line>
+                            <line x1="9" y1="20" x2="9" y2="23"></line>
+                            <line x1="15" y1="20" x2="15" y2="23"></line>
+                            <line x1="20" y1="9" x2="23" y2="9"></line>
+                            <line x1="20" y1="14" x2="23" y2="14"></line>
+                            <line x1="1" y1="9" x2="4" y2="9"></line>
+                            <line x1="1" y1="14" x2="4" y2="14"></line>
+                        </svg>
+                    </div>
+                    <h3 style="margin-bottom: 15px; font-size: 1.3rem;">Intelligent Ecosystem</h3>
+                    <p style="color: #888; line-height: 1.7; font-size: 0.95rem;">NovaConnect links all your devices
+                        through a unified AI layer. Seamless handoffs, cross-device presets, and adaptive profiles learn
+                        your habits and optimize your experience in real time.</p>
+                </div>
+                <div class="purpose-card reveal-on-scroll reveal-up" style="transition-delay: 0.2s;">
+                    <div class="purpose-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3 style="margin-bottom: 15px; font-size: 1.3rem;">Uncompromised Build</h3>
+                    <p style="color: #888; line-height: 1.7; font-size: 0.95rem;">Aerospace-grade titanium frameworks.
+                        Medical-grade memory foam. IP67 durability rating. We source premium materials and subject every
+                        unit to 72 hours of automated stress testing before it ships.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TIMELINE ─── -->
+    <section style="padding: 120px 0; background: #050505;">
+        <div class="container">
+            <div class="timeline-split grid" style="grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start;">
+                <div class="reveal-on-scroll reveal-left">
+                    <span class="text-gold"
+                        style="letter-spacing: 5px; text-transform: uppercase; font-size: 0.75rem;">Milestones</span>
+                    <h2 style="font-size: 2.8rem; margin-top: 15px; margin-bottom: 25px;">Our Journey</h2>
+                    <p style="color: #888; line-height: 1.7; margin-bottom: 30px;">From a garage prototype to a global
+                        technology brand — every chapter of NovaCore has been written with unrelenting ambition and a
+                        refusal to settle.</p>
+                    <a href="pages/about.html" class="btn btn-outline">Full Story</a>
+                </div>
+
+                <div class="timeline-brand reveal-on-scroll reveal-right">
+                    <div class="timeline-entry">
+                        <span class="text-gold" style="font-size: 0.8rem; font-weight: 700;">2018</span>
+                        <h4 style="margin: 8px 0 10px;">Founded in Silicon Valley</h4>
+                        <p style="color: #888; font-size: 0.9rem; line-height: 1.6;">Two audio engineers launched
+                            NovaCore from a garage with a single prototype and a vision for spatial sound.</p>
+                    </div>
+                    <div class="timeline-entry">
+                        <span class="text-gold" style="font-size: 0.8rem; font-weight: 700;">2020</span>
+                        <h4 style="margin: 8px 0 10px;">Nova X1 Launch</h4>
+                        <p style="color: #888; font-size: 0.9rem; line-height: 1.6;">Our flagship headphones sold 100k
+                            units in 48 hours. The X1 Pro became the benchmark for wireless audio.</p>
+                    </div>
+                    <div class="timeline-entry">
+                        <span class="text-gold" style="font-size: 0.8rem; font-weight: 700;">2022</span>
+                        <h4 style="margin: 8px 0 10px;">Smart Ecosystem Unveiled</h4>
+                        <p style="color: #888; font-size: 0.9rem; line-height: 1.6;">NovaConnect launched — our unified
+                            AI platform linking all devices into one adaptive ecosystem.</p>
+                    </div>
+                    <div class="timeline-entry">
+                        <span class="text-gold" style="font-size: 0.8rem; font-weight: 700;">2025</span>
+                        <h4 style="margin: 8px 0 10px;">Global Expansion</h4>
+                        <p style="color: #888; font-size: 0.9rem; line-height: 1.6;">Shipping to 50+ countries, 2M+
+                            devices sold, and 12 design awards under our belt. The journey continues.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PRODUCT HIGHLIGHTS ─── -->
+    <section style="padding: 120px 0;">
+        <div class="container">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto 80px;" class="reveal-on-scroll reveal-up">
+                <span class="text-gold"
+                    style="letter-spacing: 5px; text-transform: uppercase; font-size: 0.75rem;">Featured</span>
+                <h2 style="font-size: 2.8rem; margin-top: 15px;">Signature Products</h2>
+            </div>
+
+            <div class="grid grid-3" style="gap: 25px;">
+                <div class="product-card-v2 reveal-on-scroll reveal-up">
+                    <div class="card-img-wrapper">
+                        <div class="card-badges"><span class="badge-new">Flagship</span></div>
+                        <img src="https://images.unsplash.com/photo-1546435770-a3e426ca472b?auto=format&fit=crop&w=600&q=80"
+                            class="card-img-primary" alt="Nova X1 Pro">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
+                            class="card-img-secondary" alt="Nova X1 Pro alt">
+                        <div class="card-actions-v2">
+                            <button class="btn-add-cart"
+                                onclick="addToCart('Nova X1 Pro', 499, 'https://images.unsplash.com/photo-1546435770-a3e426ca472b?auto=format&fit=crop&w=600&q=80')">Add
+                                to Cart</button>
+                            <button class="btn-wish"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                    </path>
+                                </svg></button>
+                        </div>
+                    </div>
+                    <div class="card-info-v2">
+                        <span class="card-cat">Audio</span>
+                        <h3 class="card-title">Nova X1 Pro</h3>
+                        <div class="card-rating-v2">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <div class="card-price-v2">$499</div>
+                    </div>
+                </div>
+                <div class="product-card-v2 reveal-on-scroll reveal-up" style="transition-delay: 0.1s;">
+                    <div class="card-img-wrapper">
+                        <div class="card-badges"><span class="badge-new">Smart</span></div>
+                        <img src="https://images.unsplash.com/photo-1558089687-f282ffcbc0d5?auto=format&fit=crop&w=600&q=80"
+                            class="card-img-primary" alt="Smart Hub 2.0">
+                        <img src="https://images.unsplash.com/photo-1550741113-50ed4a041400?auto=format&fit=crop&w=600&q=80"
+                            class="card-img-secondary" alt="Smart Hub alt">
+                        <div class="card-actions-v2">
+                            <button class="btn-add-cart"
+                                onclick="addToCart('Smart Hub 2.0', 199, 'https://images.unsplash.com/photo-1558089687-f282ffcbc0d5?auto=format&fit=crop&w=600&q=80')">Add
+                                to Cart</button>
+                            <button class="btn-wish"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                    </path>
+                                </svg></button>
+                        </div>
+                    </div>
+                    <div class="card-info-v2">
+                        <span class="card-cat">Smart Home</span>
+                        <h3 class="card-title">Smart Hub 2.0</h3>
+                        <div class="card-rating-v2"><span>★</span><span>★</span><span>★</span><span>★</span><span
+                                style="color: #444;">★</span></div>
+                        <div class="card-price-v2">$199</div>
+                    </div>
+                </div>
+                <div class="product-card-v2 reveal-on-scroll reveal-up" style="transition-delay: 0.2s;">
+                    <div class="card-img-wrapper">
+                        <div class="card-badges"><span class="badge-new">Popular</span></div>
+                        <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80"
+                            class="card-img-primary" alt="Evo Buds">
+                        <img src="https://images.unsplash.com/photo-1544244015-0cd4b3ff869d?auto=format&fit=crop&w=600&q=80"
+                            class="card-img-secondary" alt="Evo Buds alt">
+                        <div class="card-actions-v2">
+                            <button class="btn-add-cart"
+                                onclick="addToCart('Evo Buds', 299, 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80')">Add
+                                to Cart</button>
+                            <button class="btn-wish"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                    </path>
+                                </svg></button>
+                        </div>
+                    </div>
+                    <div class="card-info-v2">
+                        <span class="card-cat">Audio</span>
+                        <h3 class="card-title">Evo Buds</h3>
+                        <div class="card-rating-v2"><span>★</span><span>★</span><span>★</span><span>★</span><span
+                                style="color: #444;">★</span></div>
+                        <div class="card-price-v2">$299</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CTA BANNER ─── -->
+    <section style="padding: 40px 0 120px;">
+        <div class="container">
+            <div class="cta-banner reveal-on-scroll reveal-up">
+                <div style="position: relative; z-index: 2;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)"
+                        stroke-width="1.5" style="margin-bottom: 25px; opacity: 0.6;">
+                        <polygon
+                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                        </polygon>
+                    </svg>
+                    <h2 style="font-size: 2.8rem; margin-bottom: 15px;">Ready to Experience NovaCore?</h2>
+                    <p style="color: #888; max-width: 500px; margin: 0 auto 40px; font-size: 1.05rem;">Join millions of
+                        audiophiles, creators, and tech enthusiasts who trust NovaCore for world-class audio and smart
+                        technology.</p>
+                    <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                        <a href="pages/new-arrivals.html" class="btn btn-primary">Shop Collection</a>
+                        <a href="pages/contact.html" class="btn btn-outline">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="padding: 80px 0; background: #000; border-top: 1px solid rgba(255,255,255,0.03); text-align: center;">
+        <a href="index.html" class="brand-wrapper" style="justify-content: center; margin-bottom: 25px;">
+            <div class="brand-icon"></div>
+            <span class="brand-name">NovaCore</span>
+        </a>
+        <div style="display: flex; gap: 30px; justify-content: center; margin-bottom: 30px; flex-wrap: wrap;">
+            <a href="pages/about.html" style="color: #666; font-size: 0.85rem;">About</a>
+            <a href="pages/services.html" style="color: #666; font-size: 0.85rem;">Services</a>
+            <a href="pages/new-arrivals.html" style="color: #666; font-size: 0.85rem;">Products</a>
+            <a href="pages/blog.html" style="color: #666; font-size: 0.85rem;">Journal</a>
+            <a href="pages/contact.html" style="color: #666; font-size: 0.85rem;">Contact</a>
+        </div>
+        <p style="color: #333; font-size: 0.8rem;">&copy; 2026 NovaCore Solutions. All rights reserved.</p>
+    </footer>
+
+    <script src="src/js/main.js"></script>
+</body>
+
+</html>

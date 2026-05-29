@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | NovaCore</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/icon/novacore-logo.svg">
+    <link rel="stylesheet" href="../../src/css/style.css">
+</head>
+
+<body style="background: #000;">
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <a href="../../index.html" class="brand-wrapper" style="margin-bottom: 50px;">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+
+            <nav>
+                <a href="#" class="dashboard-nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Overview
+                </a>
+                <a href="#" class="dashboard-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                        <path d="M3 6h18"></path>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    Products
+                </a>
+                <a href="#" class="dashboard-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    Users
+                </a>
+                <a href="#" class="dashboard-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    Support
+                </a>
+                <div style="margin-top: 100px;">
+                    <a href="../../index.html" class="dashboard-nav-item" style="color: #ff4444;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Logout
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px;">
+                <div>
+                    <h1 style="font-size: 2.5rem; margin-bottom: 5px;">System <span class="text-gold">Overview</span>
+                    </h1>
+                    <p style="color: #666;">Nexus Admin Control • Feb 19, 2026</p>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <button class="btn btn-primary" style="padding: 12px 25px; border-radius: 8px;"
+                        onclick="openAddProduct()">+ Add Product</button>
+                    <div
+                        style="width: 45px; height: 45px; background: #111; border-radius: 50%; border: 1px solid var(--accent);">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-3" style="gap: 25px; margin-bottom: 50px;">
+                <div class="stat-card">
+                    <span style="color: #666; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;">Total
+                        Revenue</span>
+                    <div class="stat-val">$1.2M</div>
+                    <span style="color: #00c851; font-size: 0.8rem;">↑ 12% vs last month</span>
+                </div>
+                <div class="stat-card">
+                    <span style="color: #666; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;">Active
+                        Users</span>
+                    <div class="stat-val">48.2k</div>
+                    <span style="color: #00c851; font-size: 0.8rem;">↑ 5.4k new this week</span>
+                </div>
+                <div class="stat-card">
+                    <span
+                        style="color: #666; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;">Pending
+                        Orders</span>
+                    <div class="stat-val">156</div>
+                    <span style="color: #ffbb33; font-size: 0.8rem;">Requires action</span>
+                </div>
+            </div>
+
+            <!-- Product Management -->
+            <div class="glass-ui" style="padding: 0; overflow: hidden;">
+                <div
+                    style="padding: 25px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between;">
+                    <h3 style="font-size: 1.1rem;">Recent Product Catalog</h3>
+                    <input type="text" placeholder="Search ID..."
+                        style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); padding: 5px 15px; border-radius: 4px; color: #FFF; outline: none;">
+                </div>
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="color: #444; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">
+                            <th style="padding: 20px;">Image</th>
+                            <th style="padding: 20px;">Product Name</th>
+                            <th style="padding: 20px;">Stock</th>
+                            <th style="padding: 20px;">Price</th>
+                            <th style="padding: 20px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-product-list">
+                        <!-- Sample row -->
+                        <tr style="border-top: 1px solid rgba(255,255,255,0.02);">
+                            <td style="padding: 15px 20px;">
+                                <img src="https://images.unsplash.com/photo-1546435770-a3e426ca472b?auto=format&fit=crop&w=100&q=80"
+                                    style="width: 40px; height: 40px; border-radius: 4px;">
+                            </td>
+                            <td style="padding: 20px; color: #EEE;">Nova X1 Pro Headphones</td>
+                            <td style="padding: 20px; color: #00c851;">In Stock (450)</td>
+                            <td style="padding: 20px; font-weight: 600;">$499.00</td>
+                            <td style="padding: 20px;">
+                                <button
+                                    style="background: none; border: none; color: #666; cursor: pointer; margin-right: 15px;">Edit</button>
+                                <button
+                                    style="background: none; border: none; color: #ff4444; cursor: pointer;">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Mock -->
+    <div id="product-modal"
+        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+        <div class="glass-ui" style="width: 500px; padding: 40px;">
+            <h2 style="margin-bottom: 30px;">Add New Product</h2>
+            <div class="form-group">
+                <input type="text" class="form-input" placeholder=" " required>
+                <label>Product Name</label>
+            </div>
+            <div class="form-group">
+                <input type="number" class="form-input" placeholder=" " required>
+                <label>Inventory Count</label>
+            </div>
+            <div class="flex" style="display: flex; gap: 20px;">
+                <button class="btn btn-primary" style="flex: 1;" onclick="closeModal()">Save</button>
+                <button class="btn btn-outline" style="flex: 1;" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../src/js/main.js"></script>
+    <script>
+        function openAddProduct() {
+            document.getElementById('product-modal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('product-modal').style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>

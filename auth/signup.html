@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | NovaCore</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icon/novacore-logo.svg">
+    <link rel="stylesheet" href="../src/css/style.css">
+    <style>
+        .strength-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0;
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-split">
+        <div class="auth-visual"
+            style="background-image: url('https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=1200&q=80');">
+            <div style="position: absolute; bottom: 60px; left: 60px; z-index: 2;">
+                <h2 style="font-size: 3rem; color: #FFF; margin-bottom: 10px;">Join the Pulse.</h2>
+                <p style="color: #AAA; font-size: 1.1rem;">Engineering the future, together.</p>
+            </div>
+        </div>
+
+        <div class="auth-form-container">
+            <div style="width: 100%; max-width: 400px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+                    <a href="../index.html" class="brand-wrapper" style="display: flex;">
+                        <div class="brand-icon"></div>
+                        <span class="brand-name">NovaCore</span>
+                    </a>
+                    <a href="../index.html"
+                        style="color: #666; font-size: 0.8rem; display: flex; align-items: center; gap: 6px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        Home
+                    </a>
+                </div>
+
+                <h2 style="margin-bottom: 10px;">Create Account</h2>
+                <p style="color: #666; margin-bottom: 30px;">Step into the next dimension of technology.</p>
+
+                <form id="signup-form" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <input type="text" id="fullname" class="form-input" placeholder=" " required>
+                        <label for="fullname">Full Name</label>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="email" id="email" class="form-input" placeholder=" " required>
+                        <label for="email">Email Address</label>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="password" id="password" class="form-input" placeholder=" " required
+                            oninput="checkStrength(this.value)">
+                        <label for="password">Password</label>
+                        <div class="strength-bar">
+                            <div id="strength-fill" class="strength-fill"></div>
+                        </div>
+                        <p id="strength-text" style="font-size: 0.75rem; color: #666;">Password strength</p>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="password" id="confirm-password" class="form-input" placeholder=" " required>
+                        <label for="confirm-password">Confirm Password</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin: 20px 0 30px;">Initialize
+                        Profile</button>
+
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <a href="forgot-password.html" style="color: var(--accent); font-size: 0.85rem;">Forgot
+                            password?</a>
+                        <a href="login.html" style="color: #FFF; font-size: 0.85rem; font-weight: 600;">Log In</a>
+                    </div>
+
+                    <p style="text-align: center; color: #666; font-size: 0.9rem;">
+                        Already part of the network? <a href="login.html" style="color: #FFF; font-weight: 600;">Sign
+                            In</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../src/js/main.js"></script>
+    <script>
+        function checkStrength(pw) {
+            const fill = document.getElementById('strength-fill');
+            const text = document.getElementById('strength-text');
+            let strength = 0;
+            if (pw.length > 5) strength += 33;
+            if (pw.length > 8) strength += 33;
+            if (/[!@#$%^&*]/.test(pw)) strength += 34;
+
+            fill.style.width = strength + '%';
+            if (strength < 40) { fill.style.background = '#ff4444'; text.innerText = 'Weak'; }
+            else if (strength < 80) { fill.style.background = '#ffbb33'; text.innerText = 'Moderate'; }
+            else { fill.style.background = '#00c851'; text.innerText = 'Nova Secure'; }
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const pw = document.getElementById('password').value;
+            const cpw = document.getElementById('confirm-password').value;
+
+            if (pw !== cpw) {
+                alert("Passwords do not match");
+                return;
+            }
+
+            // Mock signup
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+
+</html>

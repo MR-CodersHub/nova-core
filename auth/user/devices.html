@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Devices | NovaCore</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/icon/novacore-logo.svg">
+    <link rel="stylesheet" href="../../src/css/style.css">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            height: 100vh;
+        }
+
+        .sidebar {
+            background: #0D0D0D;
+            border-right: 1px solid #222;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            padding: 40px;
+            overflow-y: auto;
+            background: #111;
+        }
+
+        .device-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .device-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .battery-level {
+            width: 40px;
+            height: 12px;
+            border: 1px solid #666;
+            border-radius: 2px;
+            padding: 1px;
+            position: relative;
+        }
+
+        .battery-fill {
+            height: 100%;
+            background: #4CAF50;
+            border-radius: 1px;
+        }
+    </style>
+</head>
+
+<body style="overflow: hidden; display: flex; flex-direction: column;">
+
+    <!-- Global Header -->
+    <header style="background: #0D0D0D; border-bottom: 1px solid #222; padding: 15px 0;">
+        <div class="container nav-container">
+            <a href="../../index.html" class="brand-wrapper">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../../index.html" class="nav-link">Home</a>
+                <a href="../../pages/services.html" class="nav-link">Services</a>
+                <a href="../../pages/blog.html" class="nav-link">Journal</a>
+                <a href="../../pages/contact.html" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-icons">
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown">
+                    <button class="nav-icon-btn" aria-label="User"><svg width="22" height="22" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg></button>
+                    <div class="dropdown-menu">
+                        <a href="../login.html" class="dropdown-item">Log In</a>
+                        <a href="../signup.html" class="dropdown-item">Sign Up</a>
+                        <a href="dashboard.html" class="dropdown-item">My Dashboard</a>
+                        <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 5px;"></div>
+                        <a href="../admin/dashboard.html" class="dropdown-item"
+                            style="color: #666; font-size: 0.8rem;">Admin Portal</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-grid" style="height: calc(100vh - 70px);">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="../../index.html" class="brand-wrapper" style="margin-bottom: 50px;">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+
+            <nav style="flex: 1;">
+                <ul style="display: flex; flex-direction: column; gap: 15px;">
+                    <li><a href="dashboard.html"
+                            style="display: block; padding: 10px; color: #888; transition: color 0.3s;">Overview</a>
+                    </li>
+                    <li><a href="orders.html"
+                            style="display: block; padding: 10px; color: #888; transition: color 0.3s;">Orders</a></li>
+                    <li><a href="devices.html" class="text-gold"
+                            style="display: block; padding: 10px; background: rgba(201,162,39,0.1); border-radius: 8px;">Devices</a>
+                    </li>
+                    <li><a href="settings.html"
+                            style="display: block; padding: 10px; color: #888; transition: color 0.3s;">Settings</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div style="border-top: 1px solid #222; padding-top: 20px;">
+                <a href="../../index.html" style="color: #666; font-size: 0.9rem;">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+                <h2>My Devices</h2>
+                <button class="btn btn-primary" style="padding: 10px 20px; font-size: 0.8rem;">+ Add New Device</button>
+            </header>
+
+            <div class="grid grid-2">
+                <!-- Device 1 -->
+                <div class="device-card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&q=80"
+                        style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <h3 style="font-size: 1.1rem;">Nova X1 Pro</h3>
+                            <span style="color: #4CAF50; font-size: 0.8rem;">● Connected</span>
+                        </div>
+                        <p style="color: #888; font-size: 0.9rem; margin-bottom: 10px;">Music Mode • ANC On</p>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div class="battery-level">
+                                <div class="battery-fill" style="width: 84%;"></div>
+                            </div>
+                            <span style="font-size: 0.8rem; color: #888;">84%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Device 2 -->
+                <div class="device-card">
+                    <img src="https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?w=100&q=80"
+                        style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <h3 style="font-size: 1.1rem;">Pro Stand</h3>
+                            <span style="color: #888; font-size: 0.8rem;">○ Disconnected</span>
+                        </div>
+                        <p style="color: #888; font-size: 0.9rem; margin-bottom: 10px;">Smart Docking</p>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span style="font-size: 0.8rem; color: #888;">Plugged In</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-ui" style="margin-top: 40px; padding: 30px;">
+                <h3 style="margin-bottom: 20px;">Firmware Updates</h3>
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background: rgba(255,255,255,0.02); border-radius: 8px;">
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 5px;">Nova X1 Pro v2.4.1</div>
+                        <div style="color: #888; font-size: 0.9rem;">Improved spatial audio algorithm.</div>
+                    </div>
+                    <button class="btn btn-outline" style="padding: 5px 15px; font-size: 0.8rem;">Install</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../../src/js/main.js"></script>
+</body>
+
+</html>

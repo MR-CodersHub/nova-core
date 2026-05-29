@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaCore | Experience Next-Gen Tech Elegance</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icon/novacore-logo.svg">
+    <link rel="stylesheet" href="src/css/style.css">
+
+    <!-- Inline Styles for Specific Page Logic/SVG if needed -->
+    <style>
+        .mouse-scroll {
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .mouse-scroll::before {
+            content: '';
+            width: 4px;
+            height: 8px;
+            background: #fff;
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes scroll {
+            0% {
+                opacity: 1;
+                top: 10px;
+            }
+
+            100% {
+                opacity: 0;
+                top: 30px;
+            }
+        }
+
+        /* Product Dropdown Hover Logic */
+        .product-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .testimonial-active {
+            border: 1px solid var(--accent);
+            background: rgba(201, 162, 39, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Premium Sticky Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="brand-wrapper">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="pages/services.html" class="nav-link">Services</a>
+
+                <!-- Product Dropdown -->
+                <div class="product-dropdown" style="position: relative; display: inline-block; height: 100%;">
+                    <a href="#products" class="nav-link" style="display: flex; align-items: center; gap: 5px;">Products
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg></a>
+                    <div class="dropdown-menu" style="min-width: 250px; left: 0; right: auto;">
+                        <a href="pages/category-headphones.html" class="dropdown-item">Headphones</a>
+                        <a href="pages/category-smart-devices.html" class="dropdown-item">Smart Devices</a>
+                        <a href="pages/category-accessories.html" class="dropdown-item">Accessories</a>
+                        <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: 5px 0;"></div>
+                        <a href="pages/experience.html" class="dropdown-item" style="color: var(--accent);">New
+                            Arrivals</a>
+                    </div>
+                </div>
+
+                <a href="pages/blog.html" class="nav-link">Journal</a>
+                <a href="pages/about.html" class="nav-link">About</a>
+                <a href="pages/contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-icons">
+                <button class="nav-icon-btn" aria-label="Cart" onclick="window.location.href='pages/cart.html'">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span id="cart-count"
+                        style="font-size: 0.7rem; vertical-align: top; background: var(--accent); color: black; padding: 2px 5px; border-radius: 50%; position: relative; top: -10px; left: -5px;">0</span>
+                </button>
+
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown">
+                    <button class="nav-icon-btn" aria-label="User">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="auth/login.html" class="dropdown-item">Log In</a>
+                        <a href="auth/signup.html" class="dropdown-item">Sign Up</a>
+                        <a href="auth/user/dashboard.html" class="dropdown-item">My Dashboard</a>
+                        <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 5px;"></div>
+                        <a href="auth/admin/dashboard.html" class="dropdown-item"
+                            style="color: #666; font-size: 0.8rem;">Admin Portal</a>
+                    </div>
+                </div>
+
+                <div class="hamburger">
+                    <span
+                        style="display:block; width: 25px; height: 2px; background: white; margin-bottom: 5px;"></span>
+                    <span
+                        style="display:block; width: 25px; height: 2px; background: white; margin-bottom: 5px;"></span>
+                    <span style="display:block; width: 25px; height: 2px; background: white;"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cinematic Hero Section -->
+    <section class="hero">
+        <!-- New Hero Image -->
+        <div class="hero-bg"
+            style="background-image: url('https://images.unsplash.com/photo-1483884105135-c06ea81a7a80?auto=format&fit=crop&w=1920&q=80');">
+        </div>
+        <div class="hero-overlay"></div>
+
+        <!-- Floating Light Particles (CSS Optimized) -->
+        <div class="particles"
+            style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events: none;">
+            <div
+                style="position: absolute; top: 20%; left: 20%; width: 4px; height: 4px; background: rgba(201,162,39,0.5); border-radius: 50%; box-shadow: 0 0 10px var(--accent); animation: floatEffect 4s infinite;">
+            </div>
+            <div
+                style="position: absolute; top: 60%; left: 80%; width: 6px; height: 6px; background: rgba(255,255,255,0.3); border-radius: 50%; animation: floatEffect 6s infinite reverse;">
+            </div>
+            <div
+                style="position: absolute; top: 80%; left: 40%; width: 3px; height: 3px; background: rgba(201,162,39,0.3); border-radius: 50%; animation: floatEffect 5s infinite 1s;">
+            </div>
+        </div>
+
+        <div class="container hero-content">
+            <span class="hero-subtitle">The Future is Now</span>
+            <h1>EXPERIENCE<br>NEXT-GEN<br><span class="text-gold">ELEGANCE</span></h1>
+            <p>Engineered for performance. Designed for distinction. Discover the NovaCore ecosystem.</p>
+            <div class="hero-btns">
+                <a href="#products" class="btn btn-primary">Explore Products</a>
+                <!-- Link to new Experience Page -->
+                <a href="pages/experience.html" class="btn btn-outline">Our Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Leaders Section (Innovative Redesign) -->
+    <section class="section-premium" style="background: #080808;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 80px;" class="reveal-on-scroll">
+                <span class="text-gold" style="letter-spacing: 5px; text-transform: uppercase; font-size: 0.8rem;">World
+                    Class</span>
+                <h2 style="font-size: 3.5rem; margin: 15px 0;">Market <span class="text-gold">Leaders</span></h2>
+                <div style="width: 80px; height: 1px; background: var(--accent); margin: 20px auto;"></div>
+            </div>
+
+            <div class="grid grid-3">
+                <!-- Leader 1 -->
+                <div class="glass-ui reveal-on-scroll reveal-up"
+                    style="padding: 40px; position: relative; transition: all 0.5s var(--ease-out-expo); border: 1px solid rgba(255,255,255,0.05); overflow: hidden;">
+                    <div
+                        style="position: absolute; top: -20px; right: -20px; font-size: 8rem; font-weight: 800; color: rgba(201,162,39,0.03); z-index: 0; line-height: 1;">
+                        01</div>
+                    <div style="position: relative; z-index: 1;">
+                        <div
+                            style="width: 50px; height: 50px; background: rgba(201,162,39,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--accent); margin-bottom: 25px;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 style="margin-bottom: 10px;">Audio Excellence</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Voted "Best Sound Architecture" by the
+                            Global Design Initiative 2025.</p>
+                        <div
+                            style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.8rem; color: #555;">AWARDED 2025</span>
+                            <span class="text-gold" style="font-weight: 600;">9.8/10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leader 2 -->
+                <div class="glass-ui reveal-on-scroll reveal-up"
+                    style="padding: 40px; position: relative; transition: all 0.5s var(--ease-out-expo); border: 1px solid rgba(255,255,255,0.05); overflow: hidden; transition-delay: 0.1s;">
+                    <div
+                        style="position: absolute; top: -20px; right: -20px; font-size: 8rem; font-weight: 800; color: rgba(201,162,39,0.03); z-index: 0; line-height: 1;">
+                        02</div>
+                    <div style="position: relative; z-index: 1;">
+                        <div
+                            style="width: 50px; height: 50px; background: rgba(201,162,39,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--accent); margin-bottom: 25px;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <h3 style="margin-bottom: 10px;">Design Innovation</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Winner of the Red Dot: Best of the Best
+                            award for two consecutive years.</p>
+                        <div
+                            style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.8rem; color: #555;">RECOGNIZED 2026</span>
+                            <span class="text-gold" style="font-weight: 600;">#1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leader 3 -->
+                <div class="glass-ui reveal-on-scroll reveal-up"
+                    style="padding: 40px; position: relative; transition: all 0.5s var(--ease-out-expo); border: 1px solid rgba(255,255,255,0.05); overflow: hidden; transition-delay: 0.2s;">
+                    <div
+                        style="position: absolute; top: -20px; right: -20px; font-size: 8rem; font-weight: 800; color: rgba(201,162,39,0.03); z-index: 0; line-height: 1;">
+                        03</div>
+                    <div style="position: relative; z-index: 1;">
+                        <div
+                            style="width: 50px; height: 50px; background: rgba(201,162,39,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--accent); margin-bottom: 25px;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <h3 style="margin-bottom: 10px;">Eco Standard</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">The only tech firm with a 100% circular
+                            manufacturing process.</p>
+                        <div
+                            style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.8rem; color: #555;">CARBON NEUTRAL</span>
+                            <span class="text-gold" style="font-weight: 600;">A+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <style>
+            .glass-ui:hover {
+                background: rgba(255, 255, 255, 0.05);
+                transform: translateY(-10px);
+                border-color: rgba(201, 162, 39, 0.3) !important;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            }
+        </style>
+    </section>
+
+    <!-- Innovative Story Section -->
+    <section style="padding: 150px 0; overflow: hidden; position: relative;">
+        <!-- Background Elements -->
+        <div
+            style="position: absolute; top: 20%; left: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(201,162,39,0.05) 0%, transparent 70%); border-radius: 50%; filter: blur(50px);">
+        </div>
+
+        <div class="container">
+            <div class="grid grid-2" style="align-items: center; position: relative;">
+
+                <!-- Text Content -->
+                <div class="reveal-on-scroll reveal-left" style="z-index: 2;">
+                    <div style="width: 60px; height: 2px; background: var(--accent); margin-bottom: 30px;"></div>
+                    <span class="text-gold"
+                        style="font-size: 0.9rem; letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 10px;">Our
+                        Origin</span>
+                    <h2 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px;">CRAFTING<br><span
+                            class="text-gradient">TOMORROW</span></h2>
+                    <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 20px; max-width: 500px;">
+                        It started in a garage in 2011, not with a product, but with a question: <em>Why must technology
+                            feel so separate from us?</em>
+                    </p>
+                    <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 40px; max-width: 500px;">
+                        Today, NovaCore represents the synthesis of organic design and quantum-leap performance. We
+                        don't just build gadgets; we engineer extensions of your potential.
+                    </p>
+
+                    <div style="display: flex; gap: 30px; margin-bottom: 40px;">
+                        <div>
+                            <div style="font-size: 2rem; font-weight: 700; color: #FFF;">2011</div>
+                            <div style="font-size: 0.8rem; color: #666; text-transform: uppercase;">Established</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; font-weight: 700; color: #FFF;">145+</div>
+                            <div style="font-size: 0.8rem; color: #666; text-transform: uppercase;">Patents</div>
+                        </div>
+                    </div>
+
+                    <a href="pages/about.html#manifesto" class="btn btn-outline" style="border-radius: 50px;">Read
+                        Manifesto</a>
+                </div>
+
+                <!-- Visual Composition -->
+                <div class="reveal-on-scroll reveal-right"
+                    style="position: relative; height: 600px; display: flex; align-items: center; justify-content: center;">
+                    <!-- Floating Elements -->
+                    <div
+                        style="position: absolute; width: 400px; height: 500px; border-radius: 200px 200px 0 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80"
+                            style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
+                    </div>
+
+                    <div class="glass-ui"
+                        style="position: absolute; bottom: 100px; right: 20px; padding: 25px; width: 220px; z-index: 2; animation: floatEffect 5s infinite; border-left: 3px solid var(--accent);">
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #FFF;">Visionary</div>
+                        <div style="font-size: 0.9rem; color: #AAA; margin-top: 5px;">"To make the interface invisible."
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Category Grid (3D Tilt) -->
+    <section id="products" style="padding: var(--section-padding); position: relative; z-index: 2;">
+        <div class="container">
+            <div class="section-title reveal-on-scroll">
+                <h2>Explore Our Categories</h2>
+                <p>Curated tech for the modern lifestyle.</p>
+            </div>
+
+            <div class="grid grid-4">
+                <!-- Card 1 -->
+                <div class="card-3d reveal-on-scroll reveal-up" style="transition-delay: 0.1s;">
+                    <div class="card-inner">
+                        <div class="card-bg"
+                            style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80');">
+                        </div>
+                        <div class="card-overlay">
+                            <h3 class="card-title">Headphones</h3>
+                            <a href="pages/category-headphones.html" class="text-gold" style="font-size: 0.9rem;">View
+                                All →</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="card-3d reveal-on-scroll reveal-up" style="transition-delay: 0.2s;">
+                    <div class="card-inner">
+                        <div class="card-bg"
+                            style="background-image: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80');">
+                        </div>
+                        <div class="card-overlay">
+                            <h3 class="card-title">Smart Devices</h3>
+                            <a href="pages/category-smart-devices.html" class="text-gold"
+                                style="font-size: 0.9rem;">View All →</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="card-3d reveal-on-scroll reveal-up" style="transition-delay: 0.3s;">
+                    <div class="card-inner">
+                        <div class="card-bg"
+                            style="background-image: url('https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?w=600&q=80');">
+                        </div>
+                        <div class="card-overlay">
+                            <h3 class="card-title">Accessories</h3>
+                            <a href="pages/category-accessories.html" class="text-gold" style="font-size: 0.9rem;">View
+                                All →</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="card-3d reveal-on-scroll reveal-up" style="transition-delay: 0.4s;">
+                    <div class="card-inner">
+                        <div class="card-bg"
+                            style="background-image: url('https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&q=80');">
+                        </div>
+                        <div class="card-overlay">
+                            <h3 class="card-title">Featured</h3>
+                            <a href="#featured" class="text-gold" style="font-size: 0.9rem;">View All →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Product Section -->
+    <section id="featured" style="padding: var(--section-padding); background: var(--secondary-bg);">
+        <div class="container grid grid-2" style="align-items: center;">
+            <div class="reveal-on-scroll reveal-left">
+                <span class="text-gold"
+                    style="text-transform: uppercase; letter-spacing: 2px; font-weight: 600;">Flagship Series</span>
+                <h2 style="font-size: 3.5rem; margin: 20px 0;">NOVA X1<br>IMMERSION.</h2>
+                <div style="font-size: 2.5rem; font-weight: 700; color: #FFF; margin-bottom: 20px;">$349</div>
+                <p style="color: var(--text-muted); margin-bottom: 30px;">Active Noise Cancellation refined to a
+                    science. A 40-hour battery life that outlasts your longest journey. All wrapped in Italian leather
+                    and aerospace-grade aluminum.</p>
+                <div style="display: flex; gap: 20px;">
+                    <a href="pages/category-headphones.html" class="btn btn-outline">Full Specs</a>
+                </div>
+            </div>
+            <div class="reveal-on-scroll reveal-right" style="position: relative;">
+                <div
+                    style="position: absolute; top: -10%; right: -10%; width: 120%; height: 120%; background: radial-gradient(circle, rgba(201,162,39,0.1) 0%, transparent 70%); z-index: 0;">
+                </div>
+                <img src="C:\Users\padma\Downloads\tech product\tech product\assets\img\index.png" alt="Nova X1"
+                    style="position: relative; z-index: 1; border-radius: 20px; box-shadow: var(--shadow-soft); transition: transform 0.5s ease;"
+                    onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section style="padding: 120px 0; background-color: #050505; position: relative;">
+        <!-- Deco line -->
+        <div
+            style="position: absolute; left: 50%; top: 0; height: 100px; width: 1px; background: linear-gradient(to bottom, transparent, var(--accent));">
+        </div>
+
+        <div class="container">
+            <div class="section-title reveal-on-scroll">
+                <span class="text-gold"
+                    style="font-size: 0.9rem; letter-spacing: 0.2em; text-transform: uppercase;">Capabilities</span>
+                <h2>Our Expertise</h2>
+                <p>Engineering the impossible across three key pillars.</p>
+            </div>
+            <div class="grid grid-3">
+                <!-- Card 1 -->
+                <div class="glass-ui reveal-on-scroll reveal-up"
+                    style="padding: 50px 30px; text-align: center; transition-delay: 0.1s; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;"
+                        class="hover-line"></div>
+                    <div
+                        style="margin-bottom: 25px; background: rgba(255,255,255,0.05); width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 50%; margin-left: auto; margin-right: auto; color: var(--accent);">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path>
+                            <path d="M12 16a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z"></path>
+                            <path d="M7.05 6.05A2 2 0 0 1 9 8v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V8a2 2 0 0 1 2.05-1.95z">
+                            </path>
+                            <path d="M15 10v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2 2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 style="margin-bottom: 15px;">Neural AI</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">On-device machine
+                        learning that adapts to your usage patterns in real-time, preserving privacy while enhancing
+                        capability.</p>
+                    <a href="pages/services.html" class="text-gold"
+                        style="font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;">Learn More</a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-ui reveal-on-scroll reveal-up"
+                    style="padding: 50px 30px; text-align: center; transition-delay: 0.2s; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;"
+                        class="hover-line"></div>
+                    <div
+                        style="margin-bottom: 25px; background: rgba(255,255,255,0.05); width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 50%; margin-left: auto; margin-right: auto; color: var(--accent);">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                        </svg>
+                    </div>
+                    <h3 style="margin-bottom: 15px;">Quantum Cloud</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">Decentralized data
+                        synchronization ensuring your digital life is available everywhere, instantly and securely.</p>
+                    <a href="pages/services.html" class="text-gold"
+                        style="font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;">Learn More</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-ui reveal-on-scroll reveal-up"
+                    style="padding: 50px 30px; text-align: center; transition-delay: 0.3s; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;"
+                        class="hover-line"></div>
+                    <div
+                        style="margin-bottom: 25px; background: rgba(255,255,255,0.05); width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 50%; margin-left: auto; margin-right: auto; color: var(--accent);">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h3 style="margin-bottom: 15px;">Eco-System</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">A unified protocol
+                        allowing unparalleled communication between NovaCore devices and third-party hardware.</p>
+                    <a href="pages/services.html" class="text-gold"
+                        style="font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;">Learn More</a>
+                </div>
+            </div>
+
+            <style>
+                /* Simple hover effect for lines */
+                .glass-ui:hover .hover-line {
+                    transform: scaleX(1) !important;
+                }
+            </style>
+        </div>
+    </section>
+
+    <!-- Trending Now (Innovative Redesign) -->
+    <section class="section-premium" style="background: linear-gradient(to bottom, #080808, #000);">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px;"
+                class="reveal-on-scroll">
+                <div>
+                    <span class="text-gold"
+                        style="font-size: 0.9rem; letter-spacing: 5px; text-transform: uppercase;">Curated Tech</span>
+                    <h2 style="font-size: 3.5rem; margin: 10px 0;">Trending <span class="text-gold">Now</span></h2>
+                </div>
+                <a href="pages/category-headphones.html" class="btn btn-outline"
+                    style="border-radius: 50px; padding: 12px 35px;">View Collection</a>
+            </div>
+
+            <div class="bento-grid">
+                <!-- Large Featured Card -->
+                <div class="bento-item glass-ui reveal-on-scroll reveal-left"
+                    style="grid-column: span 8; grid-row: span 2; padding: 50px; display: flex; align-items: center; gap: 40px; background: rgba(201,162,39,0.02);">
+                    <div style="flex: 1;">
+                        <span
+                            style="background: var(--accent); color: #000; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; display: inline-block; margin-bottom: 20px;">LIMITED
+                            EDITION</span>
+                        <h3 style="font-size: 2.5rem; margin-bottom: 20px;">Nova X1 Carbon</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 30px; line-height: 1.6;">The pinnacle of
+                            audio engineering. Carbon fiber build, 60-hour life, and neural noise cancellation.</p>
+                        <div style="display: flex; align-items: center; gap: 20px;">
+                            <span style="font-size: 1.8rem; font-weight: 700;">$499</span>
+                            <button class="btn btn-primary"
+                                style="padding: 12px 30px; font-size: 0.8rem; border-radius: 50px;"
+                                onclick="addToCart('Nova X1 Carbon', 499, 'https://images.unsplash.com/photo-1546435770-a3e426ca472b?auto=format&fit=crop&w=600&q=80')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                    <div style="flex: 1; height: 100%;">
+                        <img src="https://images.unsplash.com/photo-1546435770-a3e426ca472b?auto=format&fit=crop&w=600&q=80"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; filter: grayscale(1) contrast(1.2);">
+                    </div>
+                </div>
+
+                <!-- Small Card 1 -->
+                <div class="bento-item glass-ui reveal-on-scroll reveal-right"
+                    style="grid-column: span 4; grid-row: span 1; padding: 30px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <h4 style="font-size: 1.2rem;">Hub Mini</h4>
+                            <p style="color: #666; font-size: 0.8rem;">Smart Home Core</p>
+                        </div>
+                        <span class="text-gold" style="font-weight: 700;">$129</span>
+                    </div>
+                    <button class="btn btn-outline"
+                        style="width: 100%; font-size: 0.75rem; padding: 10px; border-radius: 8px;"
+                        onclick="addToCart('Hub Mini', 129, 'https://images.unsplash.com/photo-1558089687-f282ffcbc0d5?auto=format&fit=crop&w=600&q=80')">Quick
+                        Add</button>
+                </div>
+
+                <!-- Small Card 2 -->
+                <div class="bento-item glass-ui reveal-on-scroll reveal-right"
+                    style="grid-column: span 4; grid-row: span 1; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; transition-delay: 0.1s;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <h4 style="font-size: 1.2rem;">Pro Stand</h4>
+                            <p style="color: #666; font-size: 0.8rem;">Solid Aluminum</p>
+                        </div>
+                        <span class="text-gold" style="font-weight: 700;">$89</span>
+                    </div>
+                    <button class="btn btn-outline"
+                        style="width: 100%; font-size: 0.75rem; padding: 10px; border-radius: 8px;"
+                        onclick="addToCart('Pro Stand', 89, 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=80')">Quick
+                        Add</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- premium Testimonials (Innovative Redesign) -->
+    <section class="section-premium" style="background: #050505;">
+        <div class="container">
+            <div class="section-title reveal-on-scroll">
+                <span class="text-gold"
+                    style="letter-spacing: 5px; text-transform: uppercase; font-size: 0.8rem;">Recognition</span>
+                <h2>What Visionaries <span class="text-gold">Say</span></h2>
+                <p>Real experiences from early adopters of the NovaCore ecosystem.</p>
+            </div>
+
+            <div class="grid grid-3">
+                <!-- Testimonial 1 -->
+                <div class="glass-ui reveal-on-scroll reveal-up" style="padding: 50px 40px; position: relative;">
+                    <div style="position: absolute; top: 40px; right: 40px; opacity: 0.1; color: var(--accent);">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 8.44772 14.017 9V11C14.017 11.5523 13.5693 12 13.017 12H12.017V5H22.017V15C22.017 18.3137 19.3307 21 16.017 21H14.017ZM5.0166 21L5.0166 18C5.0166 16.8954 5.91203 16 7.0166 16H10.0166C10.5689 16 11.0166 15.5523 11.0166 15V9C11.0166 8.44772 10.5689 8 10.0166 8H6.0166C5.46432 8 5.0166 8.44772 5.0166 9V11C5.0166 11.5523 4.56889 12 4.0166 12H3.0166V5H13.0166V15C13.0166 18.3137 10.3303 21 7.0166 21H5.0166Z">
+                            </path>
+                        </svg>
+                    </div>
+                    <p
+                        style="font-size: 1.15rem; line-height: 1.8; color: #EEE; font-style: italic; margin-bottom: 40px; position: relative; z-index: 2;">
+                        "The Nova X1 isn't just a headphone, it's a sanctuary. The silence is absolute and the sound is
+                        pure architecture."
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80"
+                            style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 2px;">Sarah Jenkins</h4>
+                            <p
+                                style="font-size: 0.8rem; color: var(--accent); text-transform: uppercase; letter-spacing: 1px;">
+                                Music Producer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="glass-ui reveal-on-scroll reveal-up"
+                    style="padding: 50px 40px; position: relative; transition-delay: 0.1s;">
+                    <div style="position: absolute; top: 40px; right: 40px; opacity: 0.1; color: var(--accent);">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 8.44772 14.017 9V11C14.017 11.5523 13.5693 12 13.017 12H12.017V5H22.017V15C22.017 18.3137 19.3307 21 16.017 21H14.017ZM5.0166 21L5.0166 18C5.0166 16.8954 5.91203 16 7.0166 16H10.0166C10.5689 16 11.0166 15.5523 11.0166 15V9C11.0166 8.44772 10.5689 8 10.0166 8H6.0166C5.46432 8 5.0166 8.44772 5.0166 9V11C5.0166 11.5523 4.56889 12 4.0166 12H3.0166V5H13.0166V15C13.0166 18.3137 10.3303 21 7.0166 21H5.0166Z">
+                            </path>
+                        </svg>
+                    </div>
+                    <p
+                        style="font-size: 1.15rem; line-height: 1.8; color: #EEE; font-style: italic; margin-bottom: 40px; position: relative; z-index: 2;">
+                        "The integration is flawless. My entire studio now responds to the Nova ecosystem with zero
+                        latency."
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
+                            style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 2px;">Marcus Thorne</h4>
+                            <p
+                                style="font-size: 0.8rem; color: var(--accent); text-transform: uppercase; letter-spacing: 1px;">
+                                Creative Director</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="glass-ui reveal-on-scroll reveal-up"
+                    style="padding: 50px 40px; position: relative; transition-delay: 0.2s;">
+                    <div style="position: absolute; top: 40px; right: 40px; opacity: 0.1; color: var(--accent);">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 8.44772 14.017 9V11C14.017 11.5523 13.5693 12 13.017 12H12.017V5H22.017V15C22.017 18.3137 19.3307 21 16.017 21H14.017ZM5.0166 21L5.0166 18C5.0166 16.8954 5.91203 16 7.0166 16H10.0166C10.5689 16 11.0166 15.5523 11.0166 15V9C11.0166 8.44772 10.5689 8 10.0166 8H6.0166C5.46432 8 5.0166 8.44772 5.0166 9V11C5.0166 11.5523 4.56889 12 4.0166 12H3.0166V5H13.0166V15C13.0166 18.3137 10.3303 21 7.0166 21H5.0166Z">
+                            </path>
+                        </svg>
+                    </div>
+                    <p
+                        style="font-size: 1.15rem; line-height: 1.8; color: #EEE; font-style: italic; margin-bottom: 40px; position: relative; z-index: 2;">
+                        "NovaCore has solved the puzzle of aesthetic utility. Every device feels like a sculptured
+                        masterpiece."
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&q=80"
+                            style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 2px;">Elena Rossi</h4>
+                            <p
+                                style="font-size: 0.8rem; color: var(--accent); text-transform: uppercase; letter-spacing: 1px;">
+                                Product Designer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unique Contact Section -->
+    <section id="contact-home"
+        style="position: relative; padding: 100px 0; background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80') center/cover fixed;">
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8);"></div>
+
+        <div class="container" style="position: relative; z-index: 2; text-align: center;">
+            <h2 class="reveal-on-scroll reveal-up" style="font-size: 4rem; margin-bottom: 30px;">READY TO<br><span
+                    class="text-gold">UPGRADE?</span></h2>
+            <p class="reveal-on-scroll reveal-up"
+                style="color: rgba(255,255,255,0.8); margin-bottom: 50px; font-size: 1.2rem;">Join the future of
+                technology today.</p>
+
+            <div class="reveal-on-scroll reveal-up" style="display: flex; justify-content: center; gap: 30px;">
+                <a href="pages/contact.html" class="btn btn-primary" style="min-width: 200px;">Get in Touch</a>
+                <a href="auth/signup.html" class="btn btn-outline" style="min-width: 200px;">Join NovaCore</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Footer -->
+    <footer>
+        <svg class="footer-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+            <path fill-opacity="1"
+                d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z">
+            </path>
+        </svg>
+
+        <div class="container grid grid-4 reveal-on-scroll">
+            <div class="footer-col">
+                <a href="#" class="brand-wrapper" style="margin-bottom: 20px; display: inline-flex;">
+                    <div class="brand-icon" style="width: 24px; height: 24px;"></div>
+                    <span class="brand-name" style="font-size: 1.2rem;">NovaCore</span>
+                </a>
+                <p style="color: #666; font-size: 0.9rem; line-height: 1.6;">Innovating the intersection of design and
+                    technology since 2024.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pages/about.html">Our Story</a></li>
+                    <li><a href="pages/contact.html">Contact Us</a></li>
+                    <li><a href="pages/blog.html">Journal</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="pages/services.html">AI Solutions</a></li>
+                    <li><a href="pages/services.html">Cloud Platform</a></li>
+                    <li><a href="pages/services.html">Consulting</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p style="color: #666; font-size: 0.9rem; margin-bottom: 20px;">Subscribe for the latest drops.</p>
+                <form style="display: flex;">
+                    <input type="email" placeholder="Email"
+                        style="background: rgba(255,255,255,0.05); border: 1px solid #333; padding: 10px; color: white; border-radius: 4px 0 0 4px; flex: 1;">
+                    <button type="submit"
+                        style="background: var(--accent); border: none; padding: 0 15px; border-radius: 0 4px 4px 0; cursor: pointer;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="container"
+            style="margin-top: 80px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; color: #444; font-size: 0.8rem;">
+            &copy; 2026 NovaCore Inc. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="src/js/main.js"></script>
+</body>
+
+</html>

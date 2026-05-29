@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The NovaCore Experience</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icon/novacore-logo.svg">
+    <link rel="stylesheet" href="../src/css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="../index.html" class="brand-wrapper">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="experience.html" class="nav-link text-gold">Experience</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-icons">
+                <button class="nav-icon-btn" aria-label="Cart">🛒 <span
+                        style="font-size: 0.7rem; vertical-align: top; background: var(--accent); color: black; padding: 2px 5px; border-radius: 50%;">0</span></button>
+
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown">
+                    <button class="nav-icon-btn" aria-label="User"><svg width="22" height="22" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg></button>
+                    <div class="dropdown-menu">
+                        <a href="../auth/login.html" class="dropdown-item">Log In</a>
+                        <a href="../auth/signup.html" class="dropdown-item">Sign Up</a>
+                        <a href="../auth/user/dashboard.html" class="dropdown-item">My Dashboard</a>
+                        <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 5px;"></div>
+                        <a href="../auth/admin/dashboard.html" class="dropdown-item"
+                            style="color: #666; font-size: 0.8rem;">Admin Portal</a>
+                    </div>
+                </div>
+
+                <div class="hamburger">
+                    <span
+                        style="display:block; width: 25px; height: 2px; background: white; margin-bottom: 5px;"></span>
+                    <span
+                        style="display:block; width: 25px; height: 2px; background: white; margin-bottom: 5px;"></span>
+                    <span style="display:block; width: 25px; height: 2px; background: white;"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Experience Hero -->
+    <section class="hero">
+        <div class="hero-bg"
+            style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1920&q=80');">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <span class="hero-subtitle">Innovation Story</span>
+            <h1>REDEFINING<br><span class="text-gold">REALITY</span></h1>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <section style="padding: var(--section-padding);">
+        <div class="container">
+
+            <!-- Section 1 -->
+            <div class="grid grid-2" style="align-items: center; margin-bottom: 150px;">
+                <div class="reveal-on-scroll reveal-left">
+                    <h2 style="font-size: 3rem; margin-bottom: 30px;">Design Philosophy</h2>
+                    <p style="color: var(--text-muted); font-size: 1.2rem; line-height: 1.8;">We believe technology
+                        should be felt, not seen. Our "Invisible Tech" approach removes physical barriers, leaving only
+                        the pure essence of the experience.</p>
+                </div>
+                <div class="reveal-on-scroll reveal-right">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80"
+                        style="border-radius: 20px; box-shadow: var(--shadow-soft);">
+                </div>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="grid grid-2" style="align-items: center; direction: rtl; text-align: left;">
+                <div class="reveal-on-scroll reveal-right" style="direction: ltr;">
+                    <h2 style="font-size: 3rem; margin-bottom: 30px;">Engineering Mastery</h2>
+                    <p style="color: var(--text-muted); font-size: 1.2rem; line-height: 1.8;">Precision-milled aerospace
+                        aluminum. Sapphire glass interfaces. We use materials that don’t just last a lifetime, but
+                        define an era.</p>
+                </div>
+                <div class="reveal-on-scroll reveal-left" style="direction: ltr;">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80"
+                        style="border-radius: 20px; box-shadow: var(--shadow-soft);">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container" style="text-align: center; color: #444; font-size: 0.8rem;">
+            &copy; 2026 NovaCore Inc.
+        </div>
+    </footer>
+
+    <script src="../src/js/main.js"></script>
+</body>
+
+</html>

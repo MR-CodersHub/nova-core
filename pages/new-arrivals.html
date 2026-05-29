@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Arrivals | NovaCore</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icon/novacore-logo.svg">
+    <link rel="stylesheet" href="../src/css/style.css">
+</head>
+
+<body style="background: #000;">
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="brand-wrapper">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <div class="nav-item-dropdown">
+                    <a href="new-arrivals.html" class="nav-link active">Products</a>
+                    <div class="dropdown-mega">
+                        <div class="dropdown-col">
+                            <h4>Collections</h4>
+                            <ul>
+                                <li><a href="new-arrivals.html">New Arrivals</a></li>
+                                <li><a href="category-headphones.html">Nova X Series</a></li>
+                                <li><a href="category-smart-devices.html">Smart Ecosystem</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-col">
+                            <h4>Categories</h4>
+                            <ul>
+                                <li><a href="category-headphones.html">Headphones</a></li>
+                                <li><a href="category-smart-devices.html">Smart Devices</a></li>
+                                <li><a href="category-accessories.html">Accessories</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-col">
+                            <h4>Support</h4>
+                            <ul>
+                                <li><a href="services.html">Our Services</a></li>
+                                <li><a href="contact.html">Product Help</a></li>
+                                <li><a href="about.html">About Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="blog.html" class="nav-link">Journal</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-icons">
+                <button class="nav-icon-btn" aria-label="Search">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+
+                <div class="profile-dropdown">
+                    <button class="nav-icon-btn" aria-label="User">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="../auth/login.html" class="dropdown-item">Log In</a>
+                        <a href="../auth/signup.html" class="dropdown-item">Sign Up</a>
+                        <a href="../auth/user/dashboard.html" class="dropdown-item">My Dashboard</a>
+                    </div>
+                </div>
+
+                <button class="nav-icon-btn" aria-label="Cart" onclick="window.location.href='cart.html'">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span id="cart-count" class="cart-badge">0</span>
+                </button>
+
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="section-premium"
+        style="height: 50vh; display: flex; align-items: center; background: url('https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=1920&q=80') center/cover;">
+        <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent, #000);"></div>
+        <div class="container" style="position: relative; z-index: 2;">
+            <span class="text-gold"
+                style="letter-spacing: 5px; text-transform: uppercase; font-size: 0.8rem;">Innovation Lab</span>
+            <h1 style="font-size: 5rem; line-height: 1;">NEW <span class="text-gold">DROPS</span></h1>
+            <p style="color: #888; max-width: 500px; margin-top: 20px;">The latest technological breakthroughs from
+                NovaCore.</p>
+        </div>
+    </section>
+
+    <!-- Shop Content -->
+    <section class="container shop-layout">
+        <!-- Sidebar -->
+        <aside class="filter-sidebar">
+            <div class="filter-group">
+                <h4>Categories</h4>
+                <ul class="filter-list">
+                    <li><input type="checkbox" id="cat-audio" checked> <label for="cat-audio">Audio</label></li>
+                    <li><input type="checkbox" id="cat-smart" checked> <label for="cat-smart">Smart Home</label></li>
+                    <li><input type="checkbox" id="cat-acc" checked> <label for="cat-acc">Accessories</label></li>
+                </ul>
+            </div>
+
+            <div class="filter-group">
+                <h4>Price Range</h4>
+                <div class="price-range-wrapper">
+                    <input type="range" id="price-range" min="0" max="1000" value="1000">
+                    <div class="range-values">
+                        <span>$0</span>
+                        <span id="price-value">$1000</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h4>Minimum Rating</h4>
+                <ul class="filter-list">
+                    <li><input type="radio" name="rating" value="4"> <span>4+ Stars</span></li>
+                    <li><input type="radio" name="rating" value="3"> <span>3+ Stars</span></li>
+                    <li><input type="radio" name="rating" value="0" checked> <span>Show All</span></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <main class="shop-content">
+            <div class="shop-tools">
+                <span style="color: #666;" id="product-count">Showing 6 products</span>
+                <select class="sort-select" id="sort-by">
+                    <option value="newest">Newest First</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                </select>
+            </div>
+
+            <div class="grid grid-3" id="product-container">
+                <!-- Products will be injected by JavaScript -->
+            </div>
+
+            <div class="pagination">
+                <div class="page-num active">1</div>
+                <div class="page-num">2</div>
+                <div class="page-num">3</div>
+            </div>
+        </main>
+    </section>
+
+    <footer
+        style="padding: 100px 0; background: #000; border-top: 1px solid rgba(255,255,255,0.05); text-align: center;">
+        <img src="../assets/icon/novacore-logo.svg" width="40" style="margin-bottom: 20px; opacity: 0.3;">
+        <p style="color: #444; font-size: 0.8rem;">&copy; 2026 NovaCore Solutions. All rights reserved.</p>
+    </footer>
+
+    <script src="../src/js/main.js"></script>
+    <script>
+        const products = [
+            { id: 1, name: "Nova X1 Pro", price: 499, cat: "Audio", rating: 5, img1: "https://images.unsplash.com/photo-1546435770-a3e426ca472b?auto=format&fit=crop&w=600&q=80", img2: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, name: "Smart Hub 2.0", price: 199, cat: "Smart Home", rating: 4, img1: "https://images.unsplash.com/photo-1558089687-f282ffcbc0d5?auto=format&fit=crop&w=600&q=80", img2: "https://images.unsplash.com/photo-1550741113-50ed4a041400?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, name: "Titan Case X", price: 59, cat: "Accessories", rating: 5, img1: "https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?auto=format&fit=crop&w=600&q=80", img2: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, name: "Evo Buds", price: 299, cat: "Audio", rating: 4, img1: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80", img2: "https://images.unsplash.com/photo-1544244015-0cd4b3ff869d?auto=format&fit=crop&w=600&q=80" },
+            { id: 5, name: "Nova Beam Pro", price: 349, cat: "Smart Home", rating: 5, img1: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=600&q=80", img2: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" },
+            { id: 6, name: "Leather Strap Pro", price: 45, cat: "Accessories", rating: 3, img1: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80", img2: "https://images.unsplash.com/photo-1524333866944-8c8ecb219be1?auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        const container = document.getElementById('product-container');
+        const priceRange = document.getElementById('price-range');
+        const priceValue = document.getElementById('price-value');
+        const countDisplay = document.getElementById('product-count');
+
+        function renderProducts(filtered) {
+            container.innerHTML = filtered.map(p => `
+                <div class="product-card-v2">
+                    <div class="card-img-wrapper">
+                        <div class="card-badges">
+                            <span class="badge-new">New</span>
+                        </div>
+                        <img src="${p.img1}" class="card-img-primary" alt="${p.name}">
+                        <img src="${p.img2}" class="card-img-secondary" alt="${p.name} alternate">
+                        <div class="card-actions-v2">
+                            <button class="btn-add-cart" onclick="addToCart('${p.name}', ${p.price}, '${p.img1}')">Add to Cart</button>
+                            <button class="btn-wish">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-info-v2">
+                        <span class="card-cat">${p.cat}</span>
+                        <h3 class="card-title">${p.name}</h3>
+                        <div class="card-rating-v2">
+                            ${Array(5).fill(0).map((_, i) => `<span class="star ${i < p.rating ? 'filled' : ''}">★</span>`).join('')}
+                        </div>
+                        <div class="card-price-v2">$${p.price}</div>
+                    </div>
+                </div>
+            `).join('');
+            countDisplay.innerText = `Showing ${filtered.length} products`;
+        }
+
+        function filterProducts() {
+            const maxPrice = parseInt(priceRange.value);
+            priceValue.innerText = `$${maxPrice}`;
+
+            const selectedRating = parseInt(document.querySelector('input[name="rating"]:checked').value);
+
+            const filtered = products.filter(p => {
+                const priceMatch = p.price <= maxPrice;
+                const ratingMatch = p.rating >= selectedRating;
+                return priceMatch && ratingMatch;
+            });
+
+            const sortBy = document.getElementById('sort-by').value;
+            if (sortBy === 'price-low') filtered.sort((a, b) => a.price - b.price);
+            if (sortBy === 'price-high') filtered.sort((a, b) => b.price - a.price);
+
+            renderProducts(filtered);
+        }
+
+        priceRange.addEventListener('input', filterProducts);
+        document.querySelectorAll('input[name="rating"]').forEach(r => r.addEventListener('change', filterProducts));
+        document.getElementById('sort-by').addEventListener('change', filterProducts);
+
+        // Initial render
+        renderProducts(products);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | NovaCore</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icon/novacore-logo.svg">
+    <link rel="stylesheet" href="../src/css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="../index.html" class="brand-wrapper">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="blog.html" class="nav-link">Journal</a>
+                <a href="about.html" class="nav-link text-gold">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-icons">
+                <button class="nav-icon-btn" aria-label="Cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span
+                        style="font-size: 0.7rem; vertical-align: top; background: var(--accent); color: black; padding: 2px 5px; border-radius: 50%;">0</span>
+                </button>
+
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown">
+                    <button class="nav-icon-btn" aria-label="User">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="../auth/login.html" class="dropdown-item">Log In</a>
+                        <a href="../auth/signup.html" class="dropdown-item">Sign Up</a>
+                        <a href="../auth/user/dashboard.html" class="dropdown-item">My Dashboard</a>
+                        <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 5px;"></div>
+                        <a href="../auth/admin/dashboard.html" class="dropdown-item"
+                            style="color: #666; font-size: 0.8rem;">Admin Portal</a>
+                    </div>
+                </div>
+
+                <div class="hamburger">
+                    <span
+                        style="display:block; width: 25px; height: 2px; background: white; margin-bottom: 5px;"></span>
+                    <span
+                        style="display:block; width: 25px; height: 2px; background: white; margin-bottom: 5px;"></span>
+                    <span style="display:block; width: 25px; height: 2px; background: white;"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Hero -->
+    <section class="hero" style="height: 60vh; min-height: 400px;">
+        <div class="hero-bg"
+            style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80');">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <span class="hero-subtitle">Our Philosophy</span>
+            <h1>DESIGNING<br>THE <span class="text-gold">FUTURE</span></h1>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <section style="padding: var(--section-padding);">
+        <div class="container">
+            <div class="grid grid-2" style="align-items: center; margin-bottom: 100px;">
+                <div class="reveal-on-scroll reveal-left">
+                    <h2 style="font-size: 3rem; margin-bottom: 30px;">More than machinery.</h2>
+                    <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; margin-bottom: 20px;">
+                        NovaCore was founded on a simple premise: technology should be an extension of the human
+                        experience, not a distraction from it.</p>
+                    <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8;">We meticulously engineer
+                        every curve, every circuit, and every line of code to dissolve the barrier between user and
+                        utility.</p>
+                </div>
+                <div class="reveal-on-scroll reveal-right">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80"
+                        alt="Lab" style="border-radius: 12px; box-shadow: var(--shadow-soft);">
+                </div>
+            </div>
+
+            <!-- The Manifesto Section -->
+            <section id="manifesto"
+                style="padding: 100px 0; position: relative; background: linear-gradient(to bottom, var(--primary-bg), #000);">
+                <div class="container">
+                    <div class="section-title reveal-on-scroll">
+                        <span class="text-gold"
+                            style="letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.9rem;">Our
+                            Creed</span>
+                        <h2>The Nova Manifesto</h2>
+                    </div>
+
+                    <div class="glass-ui reveal-on-scroll reveal-up"
+                        style="max-width: 900px; margin: 0 auto; padding: 60px; text-align: center; border: 1px solid rgba(201,162,39,0.2);">
+                        <p
+                            style="font-size: 1.5rem; line-height: 1.6; color: #FFF; font-style: italic; margin-bottom: 40px;">
+                            "We believe that the most advanced technology is indistinguishable from magic. But magic
+                            isn't about hiding the wires; it's about revealing the wonder."
+                        </p>
+                        <div
+                            style="font-size: 1.1rem; color: var(--text-muted); line-height: 1.8; text-align: left; columns: 2; column-gap: 50px;">
+                            <p style="margin-bottom: 20px;">
+                                In a world cluttered with noise, we chose silence. In a market flooded with
+                                obsolescence, we chose permanence. NovaCore exists to strip away the unnecessary,
+                                leaving only pure function and breathtaking form.
+                            </p>
+                            <p>
+                                Every device we create is a promise: that your tools will not define you, but amplify
+                                you. That connectivity will not bind you, but liberate you. This is not just
+                                engineering. This is the art of the future.
+                            </p>
+                        </div>
+                        <div style="margin-top: 50px;">
+                            <img src="../assets/icon/novacore-logo.svg"
+                                style="width: 50px; opacity: 0.5; margin: 0 auto;">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section style="padding: 100px 0;">
+                <div class="container">
+                    <div class="grid grid-4" style="text-align: center;">
+                        <div class="glass-ui reveal-on-scroll reveal-up" style="padding: 30px; transition-delay: 0.1s;">
+                            <div style="font-size: 3rem; font-weight: 700; color: #FFF; margin-bottom: 10px;">50+</div>
+                            <div style="color: var(--accent);">Patents Filed</div>
+                        </div>
+                        <div class="glass-ui reveal-on-scroll reveal-up" style="padding: 30px; transition-delay: 0.2s;">
+                            <div style="font-size: 3rem; font-weight: 700; color: #FFF; margin-bottom: 10px;">12</div>
+                            <div style="color: var(--accent);">Design Awards</div>
+                        </div>
+                        <div class="glass-ui reveal-on-scroll reveal-up" style="padding: 30px; transition-delay: 0.3s;">
+                            <div style="font-size: 3rem; font-weight: 700; color: #FFF; margin-bottom: 10px;">10k</div>
+                            <div style="color: var(--accent);">Happy Users</div>
+                        </div>
+                        <div class="glass-ui reveal-on-scroll reveal-up" style="padding: 30px; transition-delay: 0.4s;">
+                            <div style="font-size: 3rem; font-weight: 700; color: #FFF; margin-bottom: 10px;">24/7</div>
+                            <div style="color: var(--accent);">Global Support</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer>
+                <div class="container" style="text-align: center; color: #444; font-size: 0.8rem;">
+                    &copy; 2026 NovaCore Inc.
+                </div>
+            </footer>
+
+            <script src="../src/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | NovaCore</title>
+    <meta name="description"
+        content="Reach the NovaCore engineering team. Visit HQ, send a message, or explore our support channels.">
+    <link rel="icon" type="image/svg+xml" href="../assets/icon/novacore-logo.svg">
+    <link rel="stylesheet" href="../src/css/style.css">
+    <style>
+        /* ─── Contact Page Specific ─── */
+        .contact-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(201, 162, 39, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(201, 162, 39, 0.05) 0%, transparent 40%);
+        }
+
+        .contact-hero .grid-lines {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+        }
+
+        .contact-hero .pulse-ring {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(201, 162, 39, 0.1);
+            border-radius: 50%;
+            right: -100px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: pulseRing 4s infinite ease-out;
+        }
+
+        .contact-hero .pulse-ring:nth-child(2) {
+            animation-delay: 1.3s;
+            width: 300px;
+            height: 300px;
+            right: -50px;
+        }
+
+        .contact-hero .pulse-ring:nth-child(3) {
+            animation-delay: 2.6s;
+            width: 200px;
+            height: 200px;
+            right: 0;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: translateY(-50%) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-50%) scale(1.6);
+                opacity: 0;
+            }
+        }
+
+        .beacon-dot {
+            position: absolute;
+            right: 100px;
+            top: 50%;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--accent), 0 0 60px rgba(201, 162, 39, 0.3);
+            transform: translateY(-50%);
+        }
+
+        /* Cards */
+        .channel-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 40px 30px;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .channel-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            transition: left 0.6s;
+        }
+
+        .channel-card:hover::after {
+            left: 100%;
+        }
+
+        .channel-card:hover {
+            border-color: rgba(201, 162, 39, 0.2);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .channel-icon {
+            width: 55px;
+            height: 55px;
+            background: rgba(201, 162, 39, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: var(--accent);
+        }
+
+        /* Form */
+        .contact-form-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 50px;
+            position: relative;
+        }
+
+        .contact-form-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 30px;
+            right: 30px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .contact-input {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            color: #FFF;
+            outline: none;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .contact-input:focus {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.08);
+        }
+
+        .contact-input::placeholder {
+            color: #555;
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .faq-question {
+            padding: 22px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .faq-question h4 {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .faq-chevron {
+            transition: transform 0.3s;
+            color: var(--accent);
+        }
+
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+            padding: 0 25px 22px;
+        }
+
+        /* Trust Banner */
+        .trust-strip {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            padding: 60px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .contact-hero {
+                min-height: 45vh;
+            }
+
+            .contact-hero .pulse-ring,
+            .beacon-dot {
+                display: none;
+            }
+
+            .contact-layout {
+                grid-template-columns: 1fr !important;
+            }
+
+            .channel-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .contact-form-card {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contact-hero h1 {
+                font-size: 2.5rem !important;
+            }
+
+            .trust-strip {
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="brand-wrapper">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <div class="nav-item-dropdown">
+                    <a href="new-arrivals.html" class="nav-link">Products</a>
+                    <div class="dropdown-mega">
+                        <div class="dropdown-col">
+                            <h4>Collections</h4>
+                            <ul>
+                                <li><a href="new-arrivals.html">New Arrivals</a></li>
+                                <li><a href="category-headphones.html">Nova X Series</a></li>
+                                <li><a href="category-smart-devices.html">Smart Ecosystem</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-col">
+                            <h4>Categories</h4>
+                            <ul>
+                                <li><a href="category-headphones.html">Headphones</a></li>
+                                <li><a href="category-smart-devices.html">Smart Devices</a></li>
+                                <li><a href="category-accessories.html">Accessories</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-col">
+                            <h4>Support</h4>
+                            <ul>
+                                <li><a href="services.html">Our Services</a></li>
+                                <li><a href="contact.html">Product Help</a></li>
+                                <li><a href="about.html">About Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="blog.html" class="nav-link">Journal</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+            </nav>
+
+            <div class="nav-icons">
+                <button class="nav-icon-btn" aria-label="Search">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <div class="profile-dropdown">
+                    <button class="nav-icon-btn" aria-label="User">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="../auth/login.html" class="dropdown-item">Log In</a>
+                        <a href="../auth/signup.html" class="dropdown-item">Sign Up</a>
+                        <a href="../auth/user/dashboard.html" class="dropdown-item">My Dashboard</a>
+                    </div>
+                </div>
+                <button class="nav-icon-btn" aria-label="Cart" onclick="window.location.href='cart.html'">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span id="cart-count" class="cart-badge">0</span>
+                </button>
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ─── HERO ─── -->
+    <section class="contact-hero">
+        <div class="grid-lines"></div>
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        <div class="beacon-dot"></div>
+
+        <div class="container" style="position: relative; z-index: 2;">
+            <span class="text-gold"
+                style="letter-spacing: 5px; text-transform: uppercase; font-size: 0.8rem; display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Signal Detected
+            </span>
+            <h1 style="font-size: 4.5rem; line-height: 1; margin-bottom: 20px;">Open a <span
+                    class="text-gold">Channel</span></h1>
+            <p style="color: #888; font-size: 1.15rem; max-width: 500px;">We're always listening. Whether it's a
+                partnership inquiry, support request, or product feedback — transmit your message.</p>
+        </div>
+    </section>
+
+    <!-- ─── CHANNEL CARDS ─── -->
+    <section style="padding: 80px 0;">
+        <div class="container">
+            <div class="channel-grid grid grid-3" style="gap: 25px; margin-bottom: 80px;">
+                <div class="channel-card reveal-on-scroll reveal-up">
+                    <div class="channel-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3 style="margin-bottom: 12px; font-size: 1.2rem;">HQ Location</h3>
+                    <p style="color: #888; font-size: 0.95rem; line-height: 1.6; margin-bottom: 15px;">100 Tech Plaza,
+                        Building Nexus<br>Silicon Valley, CA 94040</p>
+                    <span style="color: var(--accent); font-size: 0.8rem;">MON-FRI • 09:00 — 18:00 PST</span>
+                </div>
+                <div class="channel-card reveal-on-scroll reveal-up" style="transition-delay: 0.1s;">
+                    <div class="channel-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </div>
+                    <h3 style="margin-bottom: 12px; font-size: 1.2rem;">Digital Channels</h3>
+                    <p style="color: #888; font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px;">
+                        hello@novacore.com</p>
+                    <p style="color: #888; font-size: 0.95rem; line-height: 1.6; margin-bottom: 15px;">
+                        support@novacore.com</p>
+                    <span style="color: var(--accent); font-size: 0.8rem;">Response within 4 hours</span>
+                </div>
+                <div class="channel-card reveal-on-scroll reveal-up" style="transition-delay: 0.2s;">
+                    <div class="channel-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 style="margin-bottom: 12px; font-size: 1.2rem;">Direct Line</h3>
+                    <p style="color: #888; font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px;">+1 (555) 000-0000
+                    </p>
+                    <p style="color: #888; font-size: 0.95rem; line-height: 1.6; margin-bottom: 15px;">+1 (555) 000-0001
+                    </p>
+                    <span style="color: var(--accent); font-size: 0.8rem;">24/7 Priority Support</span>
+                </div>
+            </div>
+
+            <!-- ─── CONTACT FORM + MAP ─── -->
+            <div class="contact-layout grid" style="grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: start;">
+                <div class="contact-form-card reveal-on-scroll reveal-left">
+                    <h2 style="margin-bottom: 8px; font-size: 1.8rem;">Transmit Message</h2>
+                    <p style="color: #666; margin-bottom: 40px; font-size: 0.95rem;">Fill in the coordinates below and
+                        we'll route your request.</p>
+
+                    <form id="contact-form" onsubmit="handleContact(event)">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                            <input type="text" class="contact-input" placeholder="First Name" required>
+                            <input type="text" class="contact-input" placeholder="Last Name" required>
+                        </div>
+                        <input type="email" class="contact-input" placeholder="Email Address" required
+                            style="margin-bottom: 15px;">
+                        <select class="contact-input" style="margin-bottom: 15px; cursor: pointer;">
+                            <option value="" disabled selected>Select Subject</option>
+                            <option>Product Inquiry</option>
+                            <option>Technical Support</option>
+                            <option>Partnership</option>
+                            <option>Press / Media</option>
+                            <option>Other</option>
+                        </select>
+                        <textarea class="contact-input" rows="5" placeholder="Your message..." required
+                            style="margin-bottom: 25px; resize: none;"></textarea>
+                        <button type="submit" class="btn btn-primary"
+                            style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                            Send Transmission
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Map -->
+                <div class="reveal-on-scroll reveal-right">
+                    <div
+                        style="border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); height: 400px;">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3168.628236556408!2d-122.08374688469227!3d37.42199997982517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fba02425dad8f%3A0x6c296c66619367e0!2sGoogleplex!5e0!3m2!1sen!2sus!4v1615394145214!5m2!1sen!2sus"
+                            width="100%" height="100%"
+                            style="border:0; filter: grayscale(100%) invert(92%) contrast(83%);" allowfullscreen=""
+                            loading="lazy"></iframe>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div style="margin-top: 30px; display: flex; gap: 12px;">
+                        <a href="#"
+                            style="width: 50px; height: 50px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #888; transition: all 0.3s;"
+                            onmouseover="this.style.borderColor='var(--accent)'; this.style.color='var(--accent)'"
+                            onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'; this.style.color='#888'">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                                </path>
+                            </svg>
+                        </a>
+                        <a href="#"
+                            style="width: 50px; height: 50px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #888; transition: all 0.3s;"
+                            onmouseover="this.style.borderColor='var(--accent)'; this.style.color='var(--accent)'"
+                            onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'; this.style.color='#888'">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#"
+                            style="width: 50px; height: 50px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #888; transition: all 0.3s;"
+                            onmouseover="this.style.borderColor='var(--accent)'; this.style.color='var(--accent)'"
+                            onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'; this.style.color='#888'">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                </path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                        <a href="#"
+                            style="width: 50px; height: 50px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #888; transition: all 0.3s;"
+                            onmouseover="this.style.borderColor='var(--accent)'; this.style.color='var(--accent)'"
+                            onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'; this.style.color='#888'">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                </path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TRUST STRIP ─── -->
+    <section class="container">
+        <div class="trust-strip">
+            <div class="trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                Encrypted Communication
+            </div>
+            <div class="trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                4-Hour Response SLA
+            </div>
+            <div class="trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                GDPR Compliant
+            </div>
+            <div class="trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                    <path
+                        d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z">
+                    </path>
+                </svg>
+                24/7 Live Support
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FAQ ─── -->
+    <section style="padding: 100px 0; background: #050505;">
+        <div class="container" style="max-width: 800px;">
+            <div style="text-align: center; margin-bottom: 60px;" class="reveal-on-scroll reveal-up">
+                <span class="text-gold"
+                    style="letter-spacing: 5px; text-transform: uppercase; font-size: 0.75rem;">Knowledge Base</span>
+                <h2 style="font-size: 2.5rem; margin-top: 15px;">Frequently Asked</h2>
+            </div>
+
+            <div class="reveal-on-scroll reveal-up">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>What is the warranty period?</h4>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p style="color: #888; font-size: 0.95rem; line-height: 1.6;">All NovaCore devices come with a
+                            standard 2-year limited warranty covering manufacturing defects and hardware failures.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>Do you ship internationally?</h4>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p style="color: #888; font-size: 0.95rem; line-height: 1.6;">Yes, we ship to over 50 countries
+                            via our global logistics partners with real-time tracking available.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>Can I return my device?</h4>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p style="color: #888; font-size: 0.95rem; line-height: 1.6;">We offer a 30-day
+                            no-questions-asked return policy for all products purchased directly from our store.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>How do I contact priority support?</h4>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p style="color: #888; font-size: 0.95rem; line-height: 1.6;">Pro Plan subscribers can access
+                            24/7 priority support through the NovaCare direct line or via your personalized dashboard
+                            chat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="padding: 80px 0; background: #000; border-top: 1px solid rgba(255,255,255,0.03); text-align: center;">
+        <img src="../assets/icon/novacore-logo.svg" width="40" style="margin-bottom: 20px; opacity: 0.3;">
+        <p style="color: #444; font-size: 0.8rem;">&copy; 2026 NovaCore Solutions. All rights reserved.</p>
+    </footer>
+
+    <script src="../src/js/main.js"></script>
+    <script>
+        function toggleFaq(el) {
+            const item = el.parentElement;
+            document.querySelectorAll('.faq-item').forEach(f => {
+                if (f !== item) f.classList.remove('open');
+            });
+            item.classList.toggle('open');
+        }
+
+        function handleContact(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Message Sent!`;
+            btn.style.background = '#00c851';
+            btn.style.borderColor = '#00c851';
+            setTimeout(() => {
+                btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg> Send Transmission`;
+                btn.style.background = '';
+                btn.style.borderColor = '';
+                e.target.reset();
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | NovaCore</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icon/novacore-logo.svg">
+    <link rel="stylesheet" href="../src/css/style.css">
+    <style>
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .cart-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background: var(--accent);
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="../index.html" class="brand-wrapper">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="blog.html" class="nav-link">Journal</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-icons">
+                <button class="nav-icon-btn" aria-label="Cart" onclick="window.location.href='cart.html'">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span id="cart-count"
+                        style="font-size: 0.7rem; vertical-align: top; background: var(--accent); color: black; padding: 2px 5px; border-radius: 50%; position: relative; top: -10px; left: -5px;">0</span>
+                </button>
+
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown">
+                    <button class="nav-icon-btn" aria-label="User">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="../auth/login.html" class="dropdown-item">Log In</a>
+                        <a href="../auth/signup.html" class="dropdown-item">Sign Up</a>
+                        <a href="../auth/user/dashboard.html" class="dropdown-item">My Dashboard</a>
+                        <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 5px;"></div>
+                        <a href="../auth/admin/dashboard.html" class="dropdown-item"
+                            style="color: #666; font-size: 0.8rem;">Admin Portal</a>
+                    </div>
+                </div>
+
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div style="height: 100px;"></div> <!-- Spacer -->
+
+    <div class="container">
+        <h1 class="reveal-on-scroll reveal-up" style="margin-bottom: 40px; font-weight: 700;">Shopping Cart <span
+                style="font-size: 1rem; color: #666; font-weight: 400; margin-left: 10px;">(0 items)</span></h1>
+
+        <div id="cart-grid" class="grid" style="grid-template-columns: 2fr 1fr; gap: 40px; align-items: start;">
+            <!-- Injected by JS -->
+            <div style="grid-column: 1 / -1; text-align: center; color: #888; padding: 50px;">Loading Cart...</div>
+        </div>
+    </div>
+
+    <script src="../src/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCart();
+        });
+
+        function renderCart() {
+            const cartGrid = document.getElementById('cart-grid');
+            const cart = JSON.parse(localStorage.getItem('novaCart')) || [];
+            const headerCount = document.querySelector('h1 span');
+            if (headerCount) headerCount.innerText = `(${cart.reduce((a, b) => a + b.quantity, 0)} items)`;
+
+            if (cart.length === 0) {
+                cartGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 100px 0;">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 20px;"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                        <h2 style="margin-bottom: 10px;">Your cart is empty</h2>
+                        <p style="color: #666; margin-bottom: 30px;">Looks like you haven't made your choice yet.</p>
+                        <a href="../index.html" class="btn btn-primary">Start Shopping</a>
+                    </div>
+                `;
+                cartGrid.style.display = 'block';
+                return;
+            } else {
+                cartGrid.style.display = 'grid';
+            }
+
+            let itemsHTML = '';
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                itemsHTML += `
+                <div class="cart-item" style="display: grid; grid-template-columns: 3fr 1fr 1fr 0.5fr; padding: 25px 20px; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <div style="display: flex; align-items: center;">
+                        <img src="${item.image}" class="cart-img" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; margin-right: 20px;">
+                        <div>
+                            <h3 style="font-size: 1rem; margin-bottom: 5px;">${item.name}</h3>
+                            <div style="color: #888; font-size: 0.85rem;">Standard Config</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <button class="qty-btn" onclick="changeItemQty(${index}, -1)">-</button>
+                        <span class="qty-val" style="width: 20px; text-align: center;">${item.quantity}</span>
+                        <button class="qty-btn" onclick="changeItemQty(${index}, 1)">+</button>
+                    </div>
+                    <div style="text-align: right; font-weight: 600;">$${item.price}</div>
+                    <div style="text-align: right;">
+                         <button style="background: none; border: none; color: #666; cursor: pointer; padding: 5px;" onclick="removeItem(${index})">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                         </button>
+                    </div>
+                </div>`;
+            });
+
+            const tax = subtotal * 0.08;
+            const total = subtotal + tax;
+
+            cartGrid.innerHTML = `
+                <!-- Items List -->
+                <div class="reveal-on-scroll reveal-up active"> 
+                    <div class="glass-ui" style="background: rgba(255,255,255,0.02);">
+                        <!-- Header Row -->
+                        <div style="display: grid; grid-template-columns: 3fr 1fr 1fr 0.5fr; padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); color: #888; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">
+                            <div>Product</div>
+                            <div style="text-align: center;">Quantity</div>
+                            <div style="text-align: right;">Price</div>
+                            <div></div>
+                        </div>
+                        ${itemsHTML}
+                    </div>
+                    
+                    <div style="margin-top: 30px; display: flex; justify-content: space-between;">
+                        <button class="btn btn-outline" style="font-size: 0.9rem;" onclick="window.location.href='../index.html'">← Continue Shopping</button>
+                        <button class="btn btn-outline" style="font-size: 0.9rem; color: #ff4444; border-color: rgba(255,68,68,0.3);" onclick="clearCart()">Clear Cart</button>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="glass-ui reveal-on-scroll reveal-up active" style="padding: 30px; position: sticky; top: 120px;">
+                    <h3 style="margin-bottom: 25px;">Order Summary</h3>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px; color: #CCC; font-size: 0.95rem;">
+                        <span>Subtotal</span>
+                        <span>$${subtotal.toFixed(2)}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px; color: #CCC; font-size: 0.95rem;">
+                        <span>Shipping</span>
+                        <span>Free</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 30px; color: #CCC; font-size: 0.95rem;">
+                        <span>Tax (8%)</span>
+                        <span>$${tax.toFixed(2)}</span>
+                    </div>
+                    <!-- Promo -->
+                    <div style="position: relative; margin-bottom: 30px;">
+                        <input type="text" placeholder="Promo Code" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; color: white; padding-right: 40px;">
+                        <button style="position: absolute; right: 5px; top: 5px; background: none; border: none; color: var(--accent); cursor: pointer; padding: 8px;">→</button>
+                    </div>
+                    <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 1.1rem; font-weight: 600;">Total</span>
+                        <span style="font-size: 1.5rem; font-weight: 700; color: var(--accent);">$${total.toFixed(2)}</span>
+                    </div>
+                    <a href="../auth/login.html" class="btn btn-primary" style="width: 100%; text-align: center;">Checkout</a>
+                     <div style="margin-top: 25px; display: flex; gap: 10px; justify-content: center; opacity: 0.5;">
+                        <div style="width: 40px; height: 25px; background: #EEE; border-radius: 4px;"></div>
+                        <div style="width: 40px; height: 25px; background: #EEE; border-radius: 4px;"></div>
+                        <div style="width: 40px; height: 25px; background: #EEE; border-radius: 4px;"></div>
+                    </div>
+                    <p style="text-align: center; font-size: 0.8rem; color: #666; margin-top: 15px;">Secure Encryption • Free Returns</p>
+                </div>
+            `;
+        }
+
+        function changeItemQty(index, change) {
+            let cart = JSON.parse(localStorage.getItem('novaCart')) || [];
+            cart[index].quantity += change;
+            if (cart[index].quantity < 1) cart[index].quantity = 1;
+            localStorage.setItem('novaCart', JSON.stringify(cart));
+            renderCart();
+            updateCartCount(); // From main.js
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('novaCart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('novaCart', JSON.stringify(cart));
+            renderCart();
+            updateCartCount(); // From main.js
+        }
+
+        function clearCart() {
+            localStorage.removeItem('novaCart');
+            renderCart();
+            updateCartCount();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | NovaCore</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/icon/novacore-logo.svg">
+    <link rel="stylesheet" href="../../src/css/style.css">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            height: 100vh;
+        }
+
+        .sidebar {
+            background: #0D0D0D;
+            border-right: 1px solid #222;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            padding: 40px;
+            overflow-y: auto;
+            background: #111;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body style="overflow: hidden;">
+
+    <div class="dashboard-grid" style="height: 100vh;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="../../index.html" class="brand-wrapper" style="margin-bottom: 50px;">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+
+            <nav style="flex: 1;">
+                <ul style="display: flex; flex-direction: column; gap: 15px;">
+                    <li><a href="dashboard.html" class="text-gold"
+                            style="display: block; padding: 10px; background: rgba(201,162,39,0.1); border-radius: 8px;">Overview</a>
+                    </li>
+                    <li><a href="orders.html"
+                            style="display: block; padding: 10px; color: #888; transition: color 0.3s;">Orders</a></li>
+                    <li><a href="devices.html"
+                            style="display: block; padding: 10px; color: #888; transition: color 0.3s;">Devices</a></li>
+                    <li><a href="settings.html"
+                            style="display: block; padding: 10px; color: #888; transition: color 0.3s;">Settings</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div style="border-top: 1px solid #222; padding-top: 20px;">
+                <a href="../../index.html" style="color: #666; font-size: 0.9rem;">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+                <h2>Welcome, Alex</h2>
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <button class="btn btn-primary" style="padding: 10px 20px; font-size: 0.8rem;">Add Device</button>
+                    <div style="width: 40px; height: 40px; background: #333; border-radius: 50%;"></div>
+                </div>
+            </header>
+
+            <div class="grid grid-2 reveal-on-scroll reveal-up" style="margin-bottom: 40px;">
+                <div class="stat-card">
+                    <h3 style="margin-bottom: 20px;">Active Devices</h3>
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                        <div
+                            style="width: 40px; height: 40px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: black;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                                <path
+                                    d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Nova X1 Pro</div>
+                            <div style="font-size: 0.8rem; color: #888;">Connected - 84% Battery</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3 style="margin-bottom: 20px;">Subscription</h3>
+                    <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 5px;">Pro Plan</div>
+                    <div style="color: var(--accent); font-size: 0.9rem; margin-bottom: 15px;">Active until Nov 2026
+                    </div>
+                    <a href="#" style="font-size: 0.8rem; text-decoration: underline;">Manage</a>
+                </div>
+            </div>
+
+            <div class="glass-ui reveal-on-scroll reveal-up" style="padding: 30px; transition-delay: 0.1s;">
+                <h3 style="margin-bottom: 20px;">Recent Orders</h3>
+                <table style="width: 100%; text-align: left; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid #333; color: #888; font-size: 0.9rem;">
+                            <th style="padding: 10px 0;">Order ID</th>
+                            <th style="padding: 10px 0;">Date</th>
+                            <th style="padding: 10px 0;">Items</th>
+                            <th style="padding: 10px 0;">Status</th>
+                            <th style="padding: 10px 0;">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #222; color: #EEE;">
+                            <td style="padding: 15px 0;">#NC-2049</td>
+                            <td>Oct 10, 2026</td>
+                            <td>Nova X1 Pro - Black</td>
+                            <td><span style="color: #4CAF50;">Delivered</span></td>
+                            <td>$349.00</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #222; color: #EEE;">
+                            <td style="padding: 15px 0;">#NC-2011</td>
+                            <td>Sep 24, 2026</td>
+                            <td>EarTips Replacement</td>
+                            <td><span style="color: #4CAF50;">Delivered</span></td>
+                            <td>$19.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../../src/js/main.js"></script>
+</body>
+
+</html>

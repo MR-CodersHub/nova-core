@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | NovaCore</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/icon/novacore-logo.svg">
+    <link rel="stylesheet" href="../../src/css/style.css">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            height: 100vh;
+        }
+
+        .sidebar {
+            background: #0D0D0D;
+            border-right: 1px solid #222;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            padding: 40px;
+            overflow-y: auto;
+            background: #111;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-delivered {
+            background: rgba(76, 175, 80, 0.1);
+            color: #4CAF50;
+        }
+
+        .status-processing {
+            background: rgba(255, 152, 0, 0.1);
+            color: #FF9800;
+        }
+
+        .status-shipped {
+            background: rgba(33, 150, 243, 0.1);
+            color: #2196F3;
+        }
+    </style>
+</head>
+
+<body style="overflow: hidden; display: flex; flex-direction: column;">
+
+    <!-- Global Header -->
+    <header style="background: #0D0D0D; border-bottom: 1px solid #222; padding: 15px 0;">
+        <div class="container nav-container">
+            <a href="../../index.html" class="brand-wrapper">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../../index.html" class="nav-link">Home</a>
+                <a href="../../pages/services.html" class="nav-link">Services</a>
+                <a href="../../pages/blog.html" class="nav-link">Journal</a>
+                <a href="../../pages/contact.html" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-icons">
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown">
+                    <button class="nav-icon-btn" aria-label="User"><svg width="22" height="22" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg></button>
+                    <div class="dropdown-menu">
+                        <a href="../login.html" class="dropdown-item">Log In</a>
+                        <a href="../signup.html" class="dropdown-item">Sign Up</a>
+                        <a href="dashboard.html" class="dropdown-item">My Dashboard</a>
+                        <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 5px;"></div>
+                        <a href="../admin/dashboard.html" class="dropdown-item"
+                            style="color: #666; font-size: 0.8rem;">Admin Portal</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-grid" style="height: calc(100vh - 70px);">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="../../index.html" class="brand-wrapper" style="margin-bottom: 50px;">
+                <div class="brand-icon"></div>
+                <span class="brand-name">NovaCore</span>
+            </a>
+
+            <nav style="flex: 1;">
+                <ul style="display: flex; flex-direction: column; gap: 15px;">
+                    <li><a href="dashboard.html"
+                            style="display: block; padding: 10px; color: #888; transition: color 0.3s;">Overview</a>
+                    </li>
+                    <li><a href="orders.html" class="text-gold"
+                            style="display: block; padding: 10px; background: rgba(201,162,39,0.1); border-radius: 8px;">Orders</a>
+                    </li>
+                    <li><a href="devices.html"
+                            style="display: block; padding: 10px; color: #888; transition: color 0.3s;">Devices</a></li>
+                    <li><a href="settings.html"
+                            style="display: block; padding: 10px; color: #888; transition: color 0.3s;">Settings</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div style="border-top: 1px solid #222; padding-top: 20px;">
+                <a href="../../index.html" style="color: #666; font-size: 0.9rem;">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+                <h2>Order History</h2>
+                <div style="display: flex; gap: 15px;">
+                    <input type="text" placeholder="Search orders..."
+                        style="padding: 10px 15px; background: #222; border: 1px solid #333; color: white; border-radius: 4px; width: 250px;">
+                </div>
+            </header>
+
+            <div class="glass-ui" style="padding: 30px;">
+                <table style="width: 100%; text-align: left; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid #333; color: #888; font-size: 0.9rem;">
+                            <th style="padding: 15px 0;">Order ID</th>
+                            <th style="padding: 15px 0;">Date</th>
+                            <th style="padding: 15px 0;">Product</th>
+                            <th style="padding: 15px 0;">Status</th>
+                            <th style="padding: 15px 0;">Total</th>
+                            <th style="padding: 15px 0;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #222; color: #EEE;">
+                            <td style="padding: 20px 0;">#NC-2049</td>
+                            <td>Oct 10, 2026</td>
+                            <td style="display: flex; align-items: center; gap: 15px;">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=50&q=80"
+                                    style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;">
+                                Nova X1 Pro
+                            </td>
+                            <td><span class="status-badge status-delivered">Delivered</span></td>
+                            <td>$349.00</td>
+                            <td><button class="btn btn-outline"
+                                    style="padding: 5px 15px; font-size: 0.8rem;">View</button></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #222; color: #EEE;">
+                            <td style="padding: 20px 0;">#NC-2011</td>
+                            <td>Sep 24, 2026</td>
+                            <td style="display: flex; align-items: center; gap: 15px;">
+                                <div style="width: 40px; height: 40px; background: #333; border-radius: 4px;"></div>
+                                EarTips Replacement
+                            </td>
+                            <td><span class="status-badge status-delivered">Delivered</span></td>
+                            <td>$19.00</td>
+                            <td><button class="btn btn-outline"
+                                    style="padding: 5px 15px; font-size: 0.8rem;">View</button></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #222; color: #EEE;">
+                            <td style="padding: 20px 0;">#NC-1988</td>
+                            <td>Aug 15, 2026</td>
+                            <td style="display: flex; align-items: center; gap: 15px;">
+                                <img src="https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?w=50&q=80"
+                                    style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;">
+                                Pro Stand
+                            </td>
+                            <td><span class="status-badge status-shipped">Shipped</span></td>
+                            <td>$79.00</td>
+                            <td><button class="btn btn-outline"
+                                    style="padding: 5px 15px; font-size: 0.8rem;">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../src/js/main.js"></script>
+</body>
+
+</html>
